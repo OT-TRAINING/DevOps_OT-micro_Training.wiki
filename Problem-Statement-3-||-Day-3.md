@@ -27,7 +27,7 @@ In this lab we will try to explore the concept of building AMI's using Hashicorp
 - Ensure your Workflow
 
 <div align="center">
-  <img src="https://image.slidesharecdn.com/packer-161210163912/95/packer-by-hashicorp-7-638.jpg?cb=1481388191" height="450" width="750">
+  <img src="https://image.slidesharecdn.com/packer-161210163912/95/packer-by-hashicorp-7-638.jpg?cb=1481388191" height="450" width="550">
 </div>
 
 ## Good To Do :
