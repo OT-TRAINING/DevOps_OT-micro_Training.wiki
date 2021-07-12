@@ -13,7 +13,7 @@ As already did in the previous workshop we would be implementing CI/CD of the mi
 
 - Create a AWS CodePipeline for OT-Microservice "Salary" Application.
 
-- Ideally the pipeline scomponents hould something like below pipeline, but make sure it should cover major aspects of CI/CD
+- Ideally the pipeline components should have something like below pipeline, and make sure it should cover major aspects of CI/CD
 
 <div align="center">
   <img src="https://miro.medium.com/max/640/1*_5QUTzTCUEwQeLRnaWfd8w.gif" height="450" width="750">
