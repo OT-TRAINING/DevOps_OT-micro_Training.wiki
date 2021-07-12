@@ -9,11 +9,13 @@ In this lab we have to implement Jenkins Pipeline exploring basic elements of th
 - Create a Jenkins Pipeline for [OT-Microservice "Salary" Application](https://github.com/OT-TRAINING/DevOps_OT-micro_Training.git)
     - Try implementing with both types of pipelines : Declarative and Scripted.
 
-- Check that we are keeping all our Static Code Analysis checks and publishing them to a S3 bucket.
-    - Checkstyle
-    - PMD
-    - FindBugs
-    - Cobertura
+- Add a Stage in the pipeline to perform to Code stability.
+
+- Add a Stage in the pipeline to perform code quality analysis.
+
+- Add a Stage in the pipeline to perform code coverage analysis.
+
+- Add a Stage in the pipeline to generate reports for code quality & analysis and publish them to S3 bucket.
 
 - Try exploring multiple parameters, features and Plugins and use them with your existing pipeline jobs.
 
