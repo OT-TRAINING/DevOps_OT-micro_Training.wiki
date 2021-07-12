@@ -17,7 +17,7 @@ In this lab we have to implement Jenkins Pipeline exploring basic elements of th
 
 - Add a Stage in the pipeline to generate reports for code quality & analysis and publish them to S3 bucket.
 
-- Try exploring multiple parameters, features and Plugins and use them with your existing pipeline jobs.
+- Try exploring multiple parameters, features and Plugins and use them with your existing pipeline job.
 
 - Ensure that your pipeline should look like this.
 
