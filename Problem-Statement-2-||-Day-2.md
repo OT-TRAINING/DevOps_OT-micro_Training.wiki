@@ -9,26 +9,14 @@ In this lab we will try to explore the concepts of CI/CD orchestrated by AWS. We
 
 ## Must Do :
 
-In this lab we have to implement AWS CodePipeline exploring basic elements of the pipeline for OT-MIcroservice "Salary" Application :
+As already did in the previous workshop we would be implementing Continuous Integration of the microservices using AWS CodePipeline
 
-- Create Your first Pipeline using AWS CodePipeline
+- Create a AWS CodePipeline for OT-Microservice "Salary" Application.
 
-- Migrate https://github.com/OT-TRAINING/DevOps_OT-micro_Training.git to AWS Code Commit.
-
-- Create AWS Pipeline keeping Source provider as CodeCommit Repository
-
-- Build Application using AWS CodeBuild
-
-- Add CodeDeploy Deploy Action to Your Pipeline
-
-- And at last, Deploy Application on EC2 instance.
-
-- Try implementing multiple features in between before deploying your application to your servers.
-
-- Ensure your Pipeline looks like this.
+- Ideally the pipeline scomponents hould something like below pipeline, but make sure it should cover major aspects of CI/CD
 
 <div align="center">
-  <img src="https://miro.medium.com/max/624/1*gu4YU674fgqj1cgsQoXb3w.png" height="250" width="750">
+  <img src="https://miro.medium.com/max/640/1*_5QUTzTCUEwQeLRnaWfd8w.gif" height="450" width="750">
 </div>
 
 
