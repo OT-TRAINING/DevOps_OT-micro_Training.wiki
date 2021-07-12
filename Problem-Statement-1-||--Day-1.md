@@ -13,10 +13,10 @@ In this lab we will try to explore the concepts of Continuous Integration orches
 * Security Analysis
 > * Credentials Scanning
 > * OWASP analysis
-* Artefact Generation
+* Artifact Generation
 > * Application artefact(war/jar) creation
 > * Docker Image generation
-* Artefact publishing
+* Artifact publishing
 > * Repository Server
 > * Docker registry 
 
