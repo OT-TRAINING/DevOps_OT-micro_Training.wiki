@@ -16,14 +16,14 @@ In this lab we will try to explore the concept of building Golden AMI's using Ha
 
 - Create a Basic Json template ( base_image.json) of packer to create a Golden Image and commit your code to repository.
 
-- Validate the packer json file before running to build.
-
-- Now, provisioning in Packer, you can provision your AMI as per your choice using Shell Script, configuration management tool like Ansible, Chef etc.
+- Now, provisioning in Packer, you can provision your AMI as per your choice using Shell Script or any configuration management tool like Ansible, Chef etc. You have to provision :
    - ElasticSearch AMI build on top of Golden AMI. For reference using Ansible role : [Check this!](https://galaxy.ansible.com/opstree_devops/elasticsearch)
 
-- After validating your template, build/run the packer to create your first own provisioned Golden AMI.
+- Validate the packer json file before running to build.
 
-- Scanning the AMI for Security Vulnerabilities, configuring AWS Inspector
+- After validating your template, build/run the packer to create your very first provisioned Golden AMI.
+
+- We can implement scanning the AMI for Security Vulnerabilities, configuring AWS Inspector
 
 - Trigger Packer to build and provision AMI using Jenkins.
 
