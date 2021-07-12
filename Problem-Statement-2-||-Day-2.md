@@ -16,7 +16,9 @@ As already did in the previous workshop we would be implementing CI/CD of the mi
 
 - Using AWS CodBuild and your Buildspec.yml configuration file to build the OT-Microservice "Salary" application.
 
-- After building, the artefacts should get published to S3 bucket.
+- Similarly, add all aspects of CI like code stability, code quality and security the way we did for our previous workshop session. 
+
+- After building and performing different checks, publish your artifacts to S3 bucket.
 
 - Ideally the pipeline components should have something like below pipeline, and make sure it should cover major aspects of CI/CD
 
