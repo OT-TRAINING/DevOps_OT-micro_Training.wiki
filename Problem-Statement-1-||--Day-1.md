@@ -32,6 +32,9 @@ As already discussed in this 10 days workshop we would be covering a n tier micr
 
 ## Good To Do :
 
-- Try implementing similarly for each Application of the OT-Microservices (GoLang, Python)
+- Try implementing similarly for each Application of the OT-Microservices.
+
+> * Attendance
+> * Employee
 
 
