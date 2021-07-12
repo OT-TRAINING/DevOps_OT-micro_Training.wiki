@@ -1,6 +1,11 @@
 ## Lab Details || AWS CodeCommit, Code Deploy, and Code Pipeline
 
-A handy guide to learn and set up AWS Pipeline Jobs using multiple components.
+In this lab we will try to explore the concepts of Continuous Integration orchestrated by AWS. We would be primarily exploring below aspects of CI/CD
+
+* AWS CodeCommit
+* AWS CodeBuild
+* AWS CodeDeploy
+* AWS CodePipeline
 
 ## Must Do :
 
