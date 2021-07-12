@@ -1,6 +1,6 @@
 ## Lab Details || AWS CodeCommit, Code Deploy, and Code Pipeline
 
-In this lab we will try to explore the concepts of Continuous Integration orchestrated by AWS. We would be primarily exploring below aspects of CI/CD
+In this lab we will try to explore the concepts of CI/CD orchestrated by AWS. We would be primarily exploring below aspects of CI/CD
 
 * AWS CodeCommit
 * AWS CodeBuild
