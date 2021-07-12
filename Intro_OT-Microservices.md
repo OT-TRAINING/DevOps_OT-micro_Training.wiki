@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./static/logo.svg" height="249" width="255">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/salary-update/static/logo.svg" height="249" width="255">
   <h1>OT-Microservices</h1>
 </div>
 
@@ -41,13 +41,13 @@ For further information, click on the DB.
 The architecture of the complete microservice interaction looks like this:-
 
 <div align="center">
-  <img src="./static/architecture.png">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/salary-update/static/architecture.png">
 </div>
 
 ## Screenshot
 
 <div align="center">
-  <img src="./static/frontend.png">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/salary-update/static/frontend.png">
 </div>
 
 ## Quickstart
