@@ -1,11 +1,11 @@
-## Labs detail || AMI's using packer 
+## Labs detail || AMI's using packer orchestrated by Jenkins
 
-Devops team maintains a Golden Image (Base Image) which is a production ready base image with pre-installed required software like java,tomcat,nagios-client, default-system users. For security patch or software version update we have to keep updating the Base Image which requires AMI updation and creation process.
+In the world of MicroServices, immutable deployments is a highly recommended strategy. It demands that every release get a fresh environment, all the way down to the lowest level - or in case of AWS, the AMI. Devops team maintains a Golden Image (Base Image) which is a production ready base image which can bundle the base operating system, application server/runtime, scripts, agents, etc. along with a versioned application artifact.
 
-In this lab we will try to explore the concept of building AMI's using Hashicorp Packer. We would be primarily exploring below aspects of 
+In this lab we will try to explore the concept of building Golden AMI's using Hashicorp Packer. We would be primarily exploring below aspects of Packer
 
 * Builders
-* Provisioners
+* Provisioners using Ansible
 * Post-processors
 
 <div align="center">
@@ -14,23 +14,25 @@ In this lab we will try to explore the concept of building AMI's using Hashicorp
 
 ## Must Do :
 
-- Build the packer to create your Golden AMI
+- Create a Basic Json template ( base_image.json) of packer to create a Golden Image and commit your code to repository.
 
-- Provision in Packer
-   - Golden AMI having hardened Linux
-   - ES AMI build on top of Golder AMI
+- Validate the packer json file before running to build.
 
-- For reference : [Check this!](https://galaxy.ansible.com/search?deprecated=false&keywords=opstree&order_by=-relevance&page=1&page_size=40)
+- Now, provisioning in Packer, you can provision your AMI as per your choice using Shell Script, configuration management tool like Ansible, Chef etc.
+   - ElasticSearch AMI build on top of Golden AMI. For reference using Ansible role : [Check this!](https://galaxy.ansible.com/opstree_devops/elasticsearch)
 
-- Trigger Packer using Jenkins
+- After validating your template, build/run the packer to create your first own provisioned Golden AMI.
 
-- Ensure your Workflow
+- Trigger Packer to build and provision AMI using Jenkins.
+
 
 <div align="center">
-  <img src="https://image.slidesharecdn.com/packer-161210163912/95/packer-by-hashicorp-7-638.jpg?cb=1481388191" height="450" width="550">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/packer1.png" height="450" width="750">
 </div>
+
 
 ## Good To Do :
 
 - MySQL AMI build on top of Golder AMI
 - Java AMI build on top of Golder AMI
+- Try implementing using AWS CodePipeline.
