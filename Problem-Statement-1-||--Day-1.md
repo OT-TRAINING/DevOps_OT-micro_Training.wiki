@@ -19,7 +19,7 @@ As already discussed in this 10 days workshop we would be covering a n tier micr
   - Testing : Includes Unit Testing, Code Coverage the parameters metric that determines the number of lines of code that is successfully validated under a test procedure. Tools Used Sonarqube.
   - Security Analysis : Credentials Scanning, OWASP analysis.
 
-* Now, artifact generation or packaging your application. It could be your Application artefact(war/jar) creation or a Docker Image creation.
+* Now, artifact generation or packaging your application. It could be your Application artifact(war/jar) creation or a Docker Image creation.
 
 * And finally, publishing your artifacts to : be it a artifact repository like Nexus, Artifactory or Container Image Registry.
 
