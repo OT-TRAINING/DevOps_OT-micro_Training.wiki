@@ -1,25 +1,34 @@
 ## Lab Details || AWS CodeCommit, Code Deploy, and Code Pipeline
 
-In this lab we will try to explore the concepts of CI/CD orchestrated by AWS. We would be primarily exploring below Components of CI/CD using AWS
+In this lab we will try to explore the concepts of CI orchestrated by AWS. We would be primarily exploring below Components of CI using AWS
 
 * AWS CodeCommit
-* AWS CodeBuild
-* AWS CodeDeploy
+* AWS CodeBuild and Buildspec Yaml Configuration
 * AWS CodePipeline
 
 ## Must Do :
 
 As already did in the previous workshop we would be implementing CI/CD of the microservice using AWS CodePipeline
 
-- Create a AWS CodePipeline for OT-Microservice "Salary" Application.
+- Migrate your https://github.com/OT-TRAINING/DevOps_OT-micro_Training.git to AWS CodeCommit
+
+- Create Your first Pipeline using AWS CodePipeline, keeping Source provider as CodeCommit Repositoryfor OT-Microservice "Salary" Application.
+
+- Using AWS CodBuild, build the OT-Microservice "Salary" application.
+
+- After building, the artefacts should get published to S3 bucket.
 
 - Ideally the pipeline components should have something like below pipeline, and make sure it should cover major aspects of CI/CD
 
 <div align="center">
-  <img src="https://miro.medium.com/max/640/1*_5QUTzTCUEwQeLRnaWfd8w.gif" height="450" width="750">
+  <img src="http://techieme.in/wp-content/uploads/codedeploy.png" height="450" width="750">
 </div>
 
 
 ## Good To Do :
 
-- Try implementing similarly for each Application of the OT-Microservices (GoLang, Python)
+* Try implementing similarly for each Application of the OT-Microservices
+
+> * Attendance
+
+> * Employee
