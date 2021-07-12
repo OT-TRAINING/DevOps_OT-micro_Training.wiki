@@ -13,9 +13,16 @@ Devops team maintains a Golden Image (Base Image) which is a production ready ba
 - Provision in Packer
    - Golden AMI having hardened Linux
    - ES AMI build on top of Golder AMI
-For reference : [Check this!](https://galaxy.ansible.com/search?deprecated=false&keywords=opstree&order_by=-relevance&page=1&page_size=40)
+
+- For reference : [Check this!](https://galaxy.ansible.com/search?deprecated=false&keywords=opstree&order_by=-relevance&page=1&page_size=40)
 
 - Trigger Packer using Jenkins
+
+- Ensure your Workflow
+
+<div align="center">
+  <img src="https://image.slidesharecdn.com/packer-161210163912/95/packer-by-hashicorp-7-638.jpg?cb=1481388191" height="450" width="750">
+</div>
 
 ## Good To Do :
 
