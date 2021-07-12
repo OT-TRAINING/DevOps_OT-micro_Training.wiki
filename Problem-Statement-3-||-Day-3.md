@@ -23,6 +23,8 @@ In this lab we will try to explore the concept of building Golden AMI's using Ha
 
 - After validating your template, build/run the packer to create your first own provisioned Golden AMI.
 
+- Scanning the AMI for Security Vulnerabilities, configuring AWS Inspector
+
 - Trigger Packer to build and provision AMI using Jenkins.
 
 
@@ -30,7 +32,29 @@ In this lab we will try to explore the concept of building Golden AMI's using Ha
   <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/packer1.png" height="450" width="750">
 </div>
 
+Pipeline would look like :
 
+```bash
+stage ('Fetch') { //Clone Github repo to workspace
+
+steps { checkout scm
+
+    }
+
+}
+
+stage('Build') { //Build AMI based on Packer templates
+
+steps { dir('packer') {
+
+sh "packer.io validate -var \"region=${REGION}\" -var \"environment=${ENVIRONMENT}\" -var \"aws_access_key=${ACCESS_KEY}\" -var \"aws_secret_key=${SECRET_KEY}\" base_image.json"
+
+sh "packer.io build -var \"region=${REGION}\" -var \"environment=${ENVIRONMENT}\" -var \"aws_access_key=${ACCESS_KEY}\" -var \"aws_secret_key=${SECRET_KEY}\" base_image.json"
+
+  }
+
+}
+```
 ## Good To Do :
 
 - MySQL AMI build on top of Golder AMI
