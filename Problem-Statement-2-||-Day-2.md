@@ -9,7 +9,7 @@ In this lab we will try to explore the concepts of CI/CD orchestrated by AWS. We
 
 ## Must Do :
 
-As already did in the previous workshop we would be implementing Continuous Integration of the microservices using AWS CodePipeline
+As already did in the previous workshop we would be implementing CI/CD of the microservice using AWS CodePipeline
 
 - Create a AWS CodePipeline for OT-Microservice "Salary" Application.
 
