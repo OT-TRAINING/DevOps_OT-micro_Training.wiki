@@ -1,6 +1,27 @@
 ## Labs detail || Pipeline Section
 
-A handy guide to learn and set up Jenkins Pipeline Jobs. 
+In this lab we will try to explore the concepts of Continuous Integration orchestrated by Jenkins. We would be primarily exploring below aspects of Continuous Integration
+* Code Stability
+* Code Quality
+> * Dockerfile linting
+> * Bug Scanning
+> * PMD
+> * FindBug
+* Testing
+> * Unit Testing
+> * Code Coverage
+* Security Analysis
+> * Credentials Scanning
+> * OWASP analysis
+* Artefact Generation
+> * Application artefact(war/jar) creation
+> * Docker Image generation
+* Artefact publishing
+> * Repository Server
+> * Docker registry 
+
+ 
+* Unit Testing 
 
 ## Must Do :
 
