@@ -2,13 +2,19 @@
 
 Devops team maintains a Golden Image (Base Image) which is a production ready base image with pre-installed required software like java,tomcat,nagios-client, default-system users. For security patch or software version update we have to keep updating the Base Image which requires AMI updation and creation process.
 
+In this lab we will try to explore the concept of building AMI's using Hashicorp Packer. We would be primarily exploring below aspects of 
+
+* Builders
+* Provisioners
+* Post-processors
+
+<div align="center">
+  <img src="https://i1.wp.com/codeblog.dotsandbrackets.com/wp-content/uploads/2017/05/packer-logo.jpg?resize=302%2C399&ssl=1" height="100" width="100">
+</div>
+
 ## Must Do :
 
-- Packer Download and install
-
-- Create a Basic Json template ( base_image.json) of packer
-
-- Build the packer to create your AMI
+- Build the packer to create your Golden AMI
 
 - Provision in Packer
    - Golden AMI having hardened Linux
