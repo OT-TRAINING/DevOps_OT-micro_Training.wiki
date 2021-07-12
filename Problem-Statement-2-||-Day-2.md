@@ -14,7 +14,7 @@ As already did in the previous workshop we would be implementing CI/CD of the mi
 
 - Create Your first Pipeline using AWS CodePipeline, keeping Source provider as CodeCommit Repositoryfor OT-Microservice "Salary" Application.
 
-- Using AWS CodBuild, build the OT-Microservice "Salary" application.
+- Using AWS CodBuild and your Buildspec.yml configuration file to build the OT-Microservice "Salary" application.
 
 - After building, the artefacts should get published to S3 bucket.
 
