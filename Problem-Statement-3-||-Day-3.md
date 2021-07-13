@@ -9,6 +9,8 @@ In this lab we will try to explore the concept of building Golden AMI's using Ha
 * Post-processors
 * AWS AMI's
 
+For the reference of [Packer.](https://www.packer.io/docs/terminology)
+
 <div align="center">
   <img src="https://i1.wp.com/codeblog.dotsandbrackets.com/wp-content/uploads/2017/05/packer-logo.jpg?resize=302%2C399&ssl=1" height="100" width="100">
 </div>
