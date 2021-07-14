@@ -28,7 +28,7 @@ In this lab we will try to explore the concept configuration Management using An
 
 - Write an Ansible Role for Java installation onto different OS, it should have the capability to setup any version of Java of user choice.
 
-Building AMI : 
+### Building AMI : 
 
 - Create a Basic Json template ( base_image.json) of packer to create a Golden Image AMI for your AWS environment and commit your code to repository.
 
