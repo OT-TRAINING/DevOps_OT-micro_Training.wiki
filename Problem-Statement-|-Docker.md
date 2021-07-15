@@ -1,3 +1,5 @@
+In this Lab we will be working on creating Dockerfiles and Docker-Compose file and we will also learn about Docker Networking.
+
 Must-Do:
    - Create a Dockerfile for salary application, so that it can run in container mode.
    - Setup elasticsearch as a database container and define the database properties inside the salary application.
