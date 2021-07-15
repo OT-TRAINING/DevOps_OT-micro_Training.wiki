@@ -1,3 +1,5 @@
+In this Lab we will be working on creating CD pipelines on jenkins and will be learning about multiple deployment strategy as well.
+
 Must-Do:
    - As we already have incorporated the CI pipeline for Salary application, now we will try to implement CD with the same application.
    - Create a Jenkins pipeline to deploy the next version of the Salary application code on the server.
