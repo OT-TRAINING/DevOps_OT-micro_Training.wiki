@@ -10,11 +10,11 @@
 
 ### Solution :
 
-- To create a Pipeline Job, and when we freshly setup Jenkins need to install Jenkins Pipeline plugin from Manage Plugin.
+Step 1 : To create a Pipeline Job, and when we freshly setup Jenkins need to install Jenkins Pipeline plugin from Manage Plugin.
 
-- Then coming to Jenkins Dashboard we click on New Item, and give a name to CI pipeline Job "Salary-Java-Application-CI" and then Click OK.
+Step 2 : Then coming to Jenkins Dashboard we click on New Item, and give a name to CI pipeline Job "Salary-Java-Application-CI" and then Click OK.
 
-- Now configuring our Pipeline Job with all the mention steps in the problem statement :
+Step 3 : Now configuring our Pipeline Job with all the mention steps in the problem statement :
 
 ```bash
 pipeline {
