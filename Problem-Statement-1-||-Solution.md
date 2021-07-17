@@ -1,1 +1,170 @@
-Hi
+## Solution 
+
+### Problem Statement :
+
+- Create a Jenkins Pipeline that will kick start the CI process if a commit is made.
+- Add a Stage in pipeline to perform code quality analysis.
+- Add a Stage in pipeline to perform code coverage analysis.
+- Add a Stage in pipeline to generate report for code quality & analysis.
+- Add a Stage to publish your artefacts on to artifact repository.
+
+### Solution :
+
+- To create a Pipeline Job, and when we freshly setup Jenkins need to install Jenkins Pipeline plugin from Manage Plugin.
+
+- Then coming to Jenkins Dashboard we click on New Item, and give a name to CI pipeline Job "Salary-Java-Application-CI" and then Click OK.
+
+- Now configuring our Pipeline Job with all the mention steps in the problem statement :
+
+```bash
+pipeline {
+    agent 'any'
+    tools {
+        jdk 'jdk-11'
+        maven 'mvn'
+    }
+    parameters {
+    choice(
+      name: 'Branch',
+      choices: ['salary-update', 'master'],
+      description: 'Choose Branch'
+    )
+  }
+  stages {
+    stage('Intializing the project') {
+      steps {
+         echo 'Welcome to Opstree Labs' 
+          }
+       }
+
+    stage('Cloning code') {
+      steps {
+         git branch: "${params.Branch}", url: 'https://github.com/OT-TRAINING/DevOps_OT-micro_Training.git'
+          }
+       }
+        
+     stage('Analysing Commit Scanning') {
+       steps {
+          dir('salaryv2') {
+                sh 'mvn test'
+                echo 'Commit Scanning competed'
+             }    
+          }
+       }
+
+     stage('Clean Previous Builds') {
+        steps {
+           dir('salaryv2') {
+                 sh 'mvn clean'
+                 echo 'Cleaned previous Build'
+             }    
+          }
+       }
+
+      stage('Building Code') {
+         steps {
+            dir('salaryv2') {
+                  sh 'mvn -Dmaven.test.failure.ignore=true package'
+                  echo 'Build complited'
+              }
+           }
+        }
+
+      stage('Static Code Analysis') {
+         parallel {
+           stage('Checkstyle') {
+              steps {
+                dir('salaryv2') {
+                      sh 'mvn checkstyle:checkstyle'
+            
+              }    
+           }
+        }
+
+           stage ('PMD') {
+              steps {
+                dir('salaryv2') {
+                      sh 'mvn pmd:pmd'
+                }
+            }
+        }
+
+           stage ('Find-Bugs') {
+              steps {
+                dir('salaryv2') {
+                      sh 'mvn findbugs:findbugs'
+                }
+            }
+        }
+    }
+}
+     
+     stage ('Code Test Analysis') {
+        parallel {
+          stage ('Code Coverage') {
+             steps {
+               dir('salaryv2') {
+                     sh 'mvn cobertura:cobertura'
+                }
+            }
+        }
+        
+          stage ('Test Report') {
+             steps {
+               dir('salaryv2') {
+                     sh 'mvn surefire-report:report'
+                }
+            }
+        }
+    }    
+}     
+
+
+      stage ('Publishing Artifacts') {
+         steps {
+           dir ('salaryv2') {
+                  nexusArtifactUploader artifacts: [
+                    [
+                        artifactId: 'salary', 
+                        classifier: '', 
+                        file: 'target/salary-0.0.1-SNAPSHOT.jar', 
+                        type: 'jar'
+                    ]
+                ], 
+                credentialsId: 'nexus', 
+                groupId: 'com.opstree.salary', 
+                nexusUrl: '18.117.246.210:8081', 
+                nexusVersion: 'nexus3', 
+                protocol: 'http', 
+                repository: 'microservice-snapshot', 
+                version: '0.0.1-SNAPSHOT'
+              }
+           }
+        } 
+     }
+     
+     post {
+       always {
+            step([$class: 'CoberturaPublisher', autoUpdateHealth: false, autoUpdateStability: false, coberturaReportFile: '**/coverage.xml', failUnhealthy: false, failUnstable: false, maxNumberOfBuilds: 0, onlyStable: false, sourceEncoding: 'ASCII', zoomCoverageChart: false])
+            junit testResults: '**/target/surefire-reports/TEST-*.xml'
+            recordIssues enabledForFailure: true, tools: [mavenConsole(), java(), javaDoc()]
+            recordIssues enabledForFailure: true, tool: checkStyle()
+            recordIssues enabledForFailure: true, tool: findBugs()
+            recordIssues enabledForFailure: true, tool: pmdParser(pattern: '**/target/pmd.xml ')
+        }
+    }
+}
+```
+
+- Now , will discuss what all stages meant :
+ - Starting form the beginning, we have configured our own "tools" which are setup on our server machine : Java and Maven
+ - Coming up we have defined "Choice Parameter" for the branch selection b/w "salary-update" and "master", which gives us option to build our job with build parameters.
+ - Next we have, "Cloning Code" stage, which helps to clone our code onto our workspace.
+ - Next "Analysing Commit Scanning", 
+ - Coming up, "Clean Previous Builds" stage, which clears the previous build means delete your previously created "target" directory.
+ - Next, "Building Code" stage, take the compiled code and package it in its distributable format, such as a JAR.
+ - Then we have, "Static Code Analysis" which brings Checkstyle, PMD, and FindBugs checks of our code.
+ - Next, "Code Test Analysis" which perform code-coverage and surefire-reports.
+ - After this we publish the packaged the JAR into our Nexus Repository in "Publishing the Artifact" Stage, for this we need to install "Nexus Artifact Publisher" Plugin. Setup [nexus](https://help.sonatype.com/repomanager3/installation/installation-methods) on your machine and create your first repository and configure the repository configurations and credentials in Jenkins.
+ - And finally post step, what all tests checks we have performed using "Warning Next Gen Plugin" we publish our reports on the dashboard.
+ 
