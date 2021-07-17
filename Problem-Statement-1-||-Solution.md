@@ -13,7 +13,7 @@
 Step 1 : To create a Pipeline Job, and when we freshly setup Jenkins need to install Jenkins Pipeline plugin from Manage Plugin.
 
 <div align="center">
-  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/pipeline.png" height="450" width="750">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/pipeline.png" height="250" width="1050">
 </div>
 
 Step 2 : Then coming to Jenkins Dashboard we click on New Item, and give a name to CI pipeline Job "Salary-Java-Application-CI" and then Click OK.
@@ -172,11 +172,11 @@ pipeline {
  - Starting form the beginning, we have configured our own "tools" which are setup on our server machine : Java and Maven
 
 <div align="center">
-  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/tool1.png" height="450" width="750">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/tool1.png" height="350" width="950">
 </div>
 
 <div align="center">
-  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/tool2.png" height="450" width="750">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/tool2.png" height="250" width="950">
 </div>
 
  - Coming up we have defined "Choice Parameter" for the branch selection b/w "salary-update" and "master", which gives us option to build our job with build parameters.
@@ -197,7 +197,7 @@ pipeline {
 </div>
 
 <div align="center">
-  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/nexus.png" height="450" width="750">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/nexus.png" height="250" width="1050">
 </div>
 
 Add Nexus Repository Manager’s user credentials in Jenkins. Go to Dashboard > Credentials > System > Global credentials (unrestricted), as shown below :
@@ -219,7 +219,7 @@ Now, create pipeline syntax using snippet generator and configure the configurat
  - And finally post step, what all tests checks we have performed using "Warning Next Gen Plugin" we publish our reports on the dashboard.
 
 <div align="center">
-  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/warning.png" height="450" width="750">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/warning.png" height="250" width="1050">
 </div>
 
 Here are multiple snapshots of Tests Reports
