@@ -12,9 +12,21 @@
 
 Step 1 : To create a Pipeline Job, and when we freshly setup Jenkins need to install Jenkins Pipeline plugin from Manage Plugin.
 
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/pipeline.png" height="450" width="750">
+</div>
+
 Step 2 : Then coming to Jenkins Dashboard we click on New Item, and give a name to CI pipeline Job "Salary-Java-Application-CI" and then Click OK.
 
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/job.png" height="450" width="750">
+</div>
+
 Step 3 : Now configuring our Pipeline Job with all the mention steps in the problem statement :
+
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/jobconf.png" height="450" width="750">
+</div>
 
 ```bash
 pipeline {
@@ -158,6 +170,15 @@ pipeline {
 
 - Now , will discuss what all stages meant :
  - Starting form the beginning, we have configured our own "tools" which are setup on our server machine : Java and Maven
+
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/tool1.png" height="450" width="750">
+</div>
+
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/tool2.png" height="450" width="750">
+</div>
+
  - Coming up we have defined "Choice Parameter" for the branch selection b/w "salary-update" and "master", which gives us option to build our job with build parameters.
  - Next we have, "Cloning Code" stage, which helps to clone our code onto our workspace.
  - Next "Analysing Commit Scanning", 
@@ -166,5 +187,58 @@ pipeline {
  - Then we have, "Static Code Analysis" which brings Checkstyle, PMD, and FindBugs checks of our code.
  - Next, "Code Test Analysis" which perform code-coverage and surefire-reports.
  - After this we publish the packaged the JAR into our Nexus Repository in "Publishing the Artifact" Stage, for this we need to install "Nexus Artifact Publisher" Plugin. Setup [nexus](https://help.sonatype.com/repomanager3/installation/installation-methods) on your machine and create your first repository and configure the repository configurations and credentials in Jenkins.
+
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/crenexus.png" height="450" width="750">
+</div>
+
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/nexusconf.png" height="450" width="750">
+</div>
+
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/nexus.png" height="450" width="750">
+</div>
+
+Add Nexus Repository Manager’s user credentials in Jenkins. Go to Dashboard > Credentials > System > Global credentials (unrestricted), as shown below :
+
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/cred.png" height="450" width="750">
+</div>
+
+Now, create pipeline syntax using snippet generator and configure the configuration of your nexus repository :
+
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/snip.png" height="450" width="750">
+</div>
+
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/snip2.png" height="450" width="750">
+</div>
+
  - And finally post step, what all tests checks we have performed using "Warning Next Gen Plugin" we publish our reports on the dashboard.
+
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/warning.png" height="450" width="750">
+</div>
+
+Here are multiple snapshots of Tests Reports
+
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/check.png" height="450" width="750">
+</div>
+
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/pmd.png" height="450" width="750">
+</div>
  
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/cober.png" height="450" width="750">
+</div>
+
+
+Here we can ensure our pipeline with setting up "Blue Ocean Plugin"
+
+<div align="center">
+  <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/blue.png" height="450" width="750">
+</div>
