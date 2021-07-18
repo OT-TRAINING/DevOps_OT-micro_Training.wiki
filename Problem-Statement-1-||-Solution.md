@@ -28,7 +28,7 @@ Step 3 : Now configuring our Pipeline Job with all the mention steps in the prob
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/jobconf.png" height="450" width="750"></kbd>
 </div>
 
-1) Initialize Project
+3.1: Initialize Project
 ```bash
 pipeline {
   
@@ -57,7 +57,7 @@ pipeline {
 ```
 
 
-2) Clone Code
+3.2: Clone Code
 
 ```bash    
     stage('Cloning code') {
@@ -67,7 +67,7 @@ pipeline {
     }
 ```
 
-3) Perform code scan on clonned code
+3.3: Perform code scan on clonned code
 
 ```bash
     stage('Analysing Commit Scanning') {
@@ -80,7 +80,7 @@ pipeline {
     }
 ```
 
-4) Clean existing artifacts from workspace
+3.4: Clean existing artifacts from workspace
 ```bash
     stage('Clean Previous Builds') {
       steps {
@@ -92,7 +92,7 @@ pipeline {
       }
 ```
 
-5) Build the code
+3.5: Build the code
 ```bash
     stage('Building Code') {
       steps {
@@ -103,7 +103,7 @@ pipeline {
       }
     }
 ```
-6) Perform Checkstyle check to make sure code is written according to coding standards
+3.6: Perform Checkstyle check to make sure code is written according to coding standards
 ```bash
     stage('Checkstyle') {
       steps {
@@ -114,7 +114,7 @@ pipeline {
     }
 ```
 
-7) Perform PMD check to analyze code for anamolies such as unused variables, empty catch blocks, unnecessary object creation, and so forth.
+3.7: Perform PMD check to analyze code for anamolies such as unused variables, empty catch blocks, unnecessary object creation, and so forth.
 ```bash
     stage ('PMD') {
       steps {
@@ -125,7 +125,7 @@ pipeline {
     }
 ```
 
-8) Perform Find-bugs check to perform static analysis to look for bugs in Java code
+3.8: Perform Find-bugs check to perform static analysis to look for bugs in Java code
 ```bash
     stage ('Find-Bugs') {
       steps {
@@ -137,7 +137,7 @@ pipeline {
 ```
 
 
-9) Perform static code analysis in a parallely
+3.9: Perform static code analysis in a parallely
 ```bash
     stage('Static Code Analysis') {
       parallel {
@@ -168,7 +168,7 @@ pipeline {
     }
 ```
 
-10) Perform Code test analysis over the code
+3.10: Perform Code test analysis over the code
 ```bash
     stage ('Code Test Analysis') {
       parallel {
@@ -190,7 +190,7 @@ pipeline {
       }    
     }
 ```
-11) Publish the generated artifact to Nexus
+3.11: Publish the generated artifact to Nexus
 ```bash
     stage ('Publishing Artifacts') {
       steps {
@@ -216,7 +216,7 @@ pipeline {
   }
 ```
 
-12) Perform post build actions to view generated reports
+3.12: Perform post build actions to view generated reports
 ```bash     
   post {
     always {
@@ -231,7 +231,7 @@ pipeline {
 }
 ```
 
-13) Final Pipeline:
+3.13: Final Pipeline
 ```bash
 pipeline {
   
@@ -373,7 +373,7 @@ pipeline {
 ```
 
 
-- Now , lets discuss what all stages mean :
+### Now , lets discuss what all stages mean :
 - Starting form the beginning, we have configured our own "tools" which are setup on our server machine : Java and Maven
 
 <div align="center">
@@ -383,14 +383,22 @@ pipeline {
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/tool2.png" height="250" width="750"></kbd>
 </div>
+<br />
 
  - Coming up we have defined "Choice Parameter" for the branch selection b/w "salary-update" and "master", which gives us option to build our job with build parameters.
+
  - Next we have, "Cloning Code" stage, which helps to clone our code onto our workspace.
- - Next "Analysing Commit Scanning", 
+
+ - Next "Analysing Commit Scanning".
+
  - Coming up, "Clean Previous Builds" stage, which clears the previous build means delete your previously created "target" directory.
+
  - Next, "Building Code" stage, take the compiled code and package it in its distributable format, such as a JAR.
+
  - Then we have, "Static Code Analysis" which brings Checkstyle, PMD, and FindBugs checks of our code.
+ 
  - Next, "Code Test Analysis" which perform code-coverage and surefire-reports.
+
  - After this we publish the packaged the JAR into our Nexus Repository in "Publishing the Artifact" Stage, for this we need to install "Nexus Artifact Publisher" Plugin. Setup [nexus](https://help.sonatype.com/repomanager3/installation/installation-methods) on your machine and create your first repository and configure the repository configurations and credentials in Jenkins.
 
 <div align="center">
@@ -404,15 +412,15 @@ pipeline {
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/nexusArtifactUploader.png" width="750"></kbd>
 </div>
+<br />
 
-Add Nexus Repository Manager’s user credentials in Jenkins. Go to Dashboard > Credentials > System > Global credentials (unrestricted), as shown below :
-
+- Add Nexus Repository Manager’s user credentials in Jenkins. Go to **Dashboard > Credentials > System > Global credentials (unrestricted)**, as shown below :
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/cred.png" height="450" width="750"></kbd>
 </div>
+<br />
 
-Now, create pipeline syntax using snippet generator and configure the configuration of your nexus repository :
-
+- Now, create pipeline syntax using snippet generator and configure the configuration of your nexus repository :
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/snip.png" height="450" width="750"></kbd>
 </div>
@@ -420,14 +428,14 @@ Now, create pipeline syntax using snippet generator and configure the configurat
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/snip2.png" height="450" width="750"></kbd>
 </div>
+<br />
 
  - And finally post step, what all tests checks we have performed using "Warning Next Gen Plugin" we publish our reports on the dashboard.
-
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/warningPlugin.png" width="750"></kbd>
 </div>
 
-Here are multiple snapshots of Tests Reports
+#### Here are multiple snapshots of Tests Reports
 
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/check.png" height="450" width="750"></kbd>
@@ -441,8 +449,7 @@ Here are multiple snapshots of Tests Reports
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/cober.png" height="450" width="750"></kbd>
 </div>
 
-
-Here we can ensure our pipeline with setting up "Blue Ocean Plugin"
+#### Here we can ensure our pipeline with setting up "Blue Ocean Plugin"
 
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/blue.png" height="450" width="750"></kbd>
