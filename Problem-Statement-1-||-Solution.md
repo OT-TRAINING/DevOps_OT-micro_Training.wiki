@@ -28,143 +28,347 @@ Step 3 : Now configuring our Pipeline Job with all the mention steps in the prob
   <img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/jobconf.png" height="450" width="750">
 </div>
 
+1) Initialize Project
 ```bash
 pipeline {
-    agent 'any'
-    tools {
-        jdk 'jdk-11'
-        maven 'mvn'
-    }
-    parameters {
+  
+  agent 'any'
+  tools {
+    jdk 'jdk-11'
+    maven 'mvn'
+  }
+
+  parameters {
     choice(
       name: 'Branch',
       choices: ['salary-update', 'master'],
       description: 'Choose Branch'
     )
   }
+
   stages {
     stage('Intializing the project') {
       steps {
-         echo 'Welcome to Opstree Labs' 
-          }
-       }
+        echo 'Welcome to Opstree Labs' 
+      }
+    }
+  }
+}
+```
 
+
+2) Clone Code
+
+```bash    
     stage('Cloning code') {
       steps {
-         git branch: "${params.Branch}", url: 'https://github.com/OT-TRAINING/DevOps_OT-micro_Training.git'
-          }
-       }
-        
-     stage('Analysing Commit Scanning') {
-       steps {
+        git branch: "${params.Branch}", url: 'https://github.com/OT-TRAINING/DevOps_OT-micro_Training.git'
+      }
+    }
+```
+
+3) Perform code scan on clonned code
+
+```bash
+    stage('Analysing Commit Scanning') {
+      steps {
+        dir('salaryv2') {
+          sh 'mvn test'
+          echo 'Commit Scanning competed'
+        }    
+      }
+    }
+```
+
+4) Clean existing artifacts from workspace
+```bash
+    stage('Clean Previous Builds') {
+      steps {
           dir('salaryv2') {
-                sh 'mvn test'
-                echo 'Commit Scanning competed'
-             }    
-          }
-       }
+                sh 'mvn clean'
+                echo 'Cleaned previous Build'
+            }    
+        }
+      }
+```
 
-     stage('Clean Previous Builds') {
-        steps {
-           dir('salaryv2') {
-                 sh 'mvn clean'
-                 echo 'Cleaned previous Build'
-             }    
-          }
-       }
+5) Build the code
+```bash
+    stage('Building Code') {
+      steps {
+        dir('salaryv2') {
+          sh 'mvn -Dmaven.test.failure.ignore=true package'
+          echo 'Build complited'
+        }
+      }
+    }
+```
+6) Perform Checkstyle check to make sure code is written according to coding standards
+```bash
+    stage('Checkstyle') {
+      steps {
+        dir('salaryv2') {
+          sh 'mvn checkstyle:checkstyle'
+        }    
+      }
+    }
+```
 
-      stage('Building Code') {
-         steps {
+7) Perform PMD check to analyze code for anamolies such as unused variables, empty catch blocks, unnecessary object creation, and so forth.
+```bash
+    stage ('PMD') {
+      steps {
+        dir('salaryv2') {
+          sh 'mvn pmd:pmd'
+        }
+      }
+    }
+```
+
+8) Perform Find-bugs check to perform static analysis to look for bugs in Java code
+```bash
+    stage ('Find-Bugs') {
+      steps {
+        dir('salaryv2') {
+          sh 'mvn findbugs:findbugs'
+        }
+      }
+    }
+```
+
+
+9) Perform static code analysis in a parallely
+```bash
+    stage('Static Code Analysis') {
+      parallel {
+        stage('Checkstyle') {
+          steps {
             dir('salaryv2') {
-                  sh 'mvn -Dmaven.test.failure.ignore=true package'
-                  echo 'Build complited'
-              }
-           }
+              sh 'mvn checkstyle:checkstyle'
+            }    
+          }
         }
 
-      stage('Static Code Analysis') {
-         parallel {
-           stage('Checkstyle') {
-              steps {
-                dir('salaryv2') {
-                      sh 'mvn checkstyle:checkstyle'
-            
-              }    
-           }
-        }
-
-           stage ('PMD') {
-              steps {
-                dir('salaryv2') {
-                      sh 'mvn pmd:pmd'
-                }
+        stage ('PMD') {
+          steps {
+            dir('salaryv2') {
+              sh 'mvn pmd:pmd'
             }
+          }
         }
 
-           stage ('Find-Bugs') {
-              steps {
-                dir('salaryv2') {
-                      sh 'mvn findbugs:findbugs'
-                }
+        stage ('Find-Bugs') {
+          steps {
+            dir('salaryv2') {
+              sh 'mvn findbugs:findbugs'
             }
+          }
         }
+      }
     }
+```
+
+10) Perform Code test analysis over the code
+```bash
+    stage ('Code Test Analysis') {
+      parallel {
+        stage ('Code Coverage') {
+          steps {
+            dir('salaryv2') {
+              sh 'mvn cobertura:cobertura'
+            }
+          }
+        }
+      
+        stage ('Test Report') {
+          steps {
+            dir('salaryv2') {
+              sh 'mvn surefire-report:report'
+            }
+          }
+        }
+      }    
+    }
+```
+11) Publish the generated artifact to Nexus
+```bash
+    stage ('Publishing Artifacts') {
+      steps {
+        dir ('salaryv2') {
+            nexusArtifactUploader artifacts: [
+              [
+                artifactId: 'salary', 
+                classifier: '', 
+                file: 'target/salary-0.0.1-SNAPSHOT.jar', 
+                type: 'jar'
+              ]
+          ], 
+          credentialsId: 'nexus', 
+          groupId: 'com.opstree.salary', 
+          nexusUrl: '18.117.246.210:8081', 
+          nexusVersion: 'nexus3', 
+          protocol: 'http', 
+          repository: 'microservice-snapshot', 
+          version: '0.0.1-SNAPSHOT'
+        }
+      }
+    } 
+  }
+```
+
+12) Perform post build actions to view generated reports
+```bash     
+  post {
+    always {
+      step([$class: 'CoberturaPublisher', autoUpdateHealth: false, autoUpdateStability: false, coberturaReportFile: '**/coverage.xml', failUnhealthy: false, failUnstable: false, maxNumberOfBuilds: 0, onlyStable: false, sourceEncoding: 'ASCII', zoomCoverageChart: false])
+      junit testResults: '**/target/surefire-reports/TEST-*.xml'
+      recordIssues enabledForFailure: true, tools: [mavenConsole(), java(), javaDoc()]
+      recordIssues enabledForFailure: true, tool: checkStyle()
+      recordIssues enabledForFailure: true, tool: findBugs()
+      recordIssues enabledForFailure: true, tool: pmdParser(pattern: '**/target/pmd.xml ')
+    }
+  }
 }
-     
-     stage ('Code Test Analysis') {
-        parallel {
-          stage ('Code Coverage') {
-             steps {
-               dir('salaryv2') {
-                     sh 'mvn cobertura:cobertura'
-                }
-            }
-        }
-        
-          stage ('Test Report') {
-             steps {
-               dir('salaryv2') {
-                     sh 'mvn surefire-report:report'
-                }
-            }
-        }
-    }    
-}     
+```
 
+13) Final Pipeline:
+```bash
+pipeline {
+  
+  agent 'any'
+  tools {
+    jdk 'jdk-11'
+    maven 'mvn'
+  }
 
-      stage ('Publishing Artifacts') {
-         steps {
-           dir ('salaryv2') {
-                  nexusArtifactUploader artifacts: [
-                    [
-                        artifactId: 'salary', 
-                        classifier: '', 
-                        file: 'target/salary-0.0.1-SNAPSHOT.jar', 
-                        type: 'jar'
-                    ]
-                ], 
-                credentialsId: 'nexus', 
-                groupId: 'com.opstree.salary', 
-                nexusUrl: '18.117.246.210:8081', 
-                nexusVersion: 'nexus3', 
-                protocol: 'http', 
-                repository: 'microservice-snapshot', 
-                version: '0.0.1-SNAPSHOT'
-              }
-           }
-        } 
-     }
-     
-     post {
-       always {
-            step([$class: 'CoberturaPublisher', autoUpdateHealth: false, autoUpdateStability: false, coberturaReportFile: '**/coverage.xml', failUnhealthy: false, failUnstable: false, maxNumberOfBuilds: 0, onlyStable: false, sourceEncoding: 'ASCII', zoomCoverageChart: false])
-            junit testResults: '**/target/surefire-reports/TEST-*.xml'
-            recordIssues enabledForFailure: true, tools: [mavenConsole(), java(), javaDoc()]
-            recordIssues enabledForFailure: true, tool: checkStyle()
-            recordIssues enabledForFailure: true, tool: findBugs()
-            recordIssues enabledForFailure: true, tool: pmdParser(pattern: '**/target/pmd.xml ')
-        }
+  parameters {
+    choice(
+      name: 'Branch',
+      choices: ['salary-update', 'master'],
+      description: 'Choose Branch'
+    )
+  }
+
+  stages {
+    stage('Intializing the project') {
+      steps {
+        echo 'Welcome to Opstree Labs' 
+      }
     }
+    
+    stage('Cloning code') {
+      steps {
+        git branch: "${params.Branch}", url: 'https://github.com/OT-TRAINING/DevOps_OT-micro_Training.git'
+      }
+    }
+
+    stage('Analysing Commit Scanning') {
+      steps {
+        dir('salaryv2') {
+          sh 'mvn test'
+          echo 'Commit Scanning competed'
+        }    
+      }
+    }
+    stage('Clean Previous Builds') {
+      steps {
+          dir('salaryv2') {
+                sh 'mvn clean'
+                echo 'Cleaned previous Build'
+            }    
+        }
+      }
+
+    stage('Building Code') {
+      steps {
+        dir('salaryv2') {
+          sh 'mvn -Dmaven.test.failure.ignore=true package'
+          echo 'Build complited'
+        }
+      }
+    }
+    
+    stage('Static Code Analysis') {
+      parallel {
+        stage('Checkstyle') {
+          steps {
+            dir('salaryv2') {
+              sh 'mvn checkstyle:checkstyle'
+            }    
+          }
+        }
+
+        stage ('PMD') {
+          steps {
+            dir('salaryv2') {
+              sh 'mvn pmd:pmd'
+            }
+          }
+        }
+
+        stage ('Find-Bugs') {
+          steps {
+            dir('salaryv2') {
+              sh 'mvn findbugs:findbugs'
+            }
+          }
+        }
+      }
+    }
+     
+    stage ('Code Test Analysis') {
+      parallel {
+        stage ('Code Coverage') {
+          steps {
+            dir('salaryv2') {
+              sh 'mvn cobertura:cobertura'
+            }
+          }
+        }
+      
+        stage ('Test Report') {
+          steps {
+            dir('salaryv2') {
+              sh 'mvn surefire-report:report'
+            }
+          }
+        }
+      }    
+    }
+
+    stage ('Publishing Artifacts') {
+      steps {
+        dir ('salaryv2') {
+            nexusArtifactUploader artifacts: [
+              [
+                artifactId: 'salary', 
+                classifier: '', 
+                file: 'target/salary-0.0.1-SNAPSHOT.jar', 
+                type: 'jar'
+              ]
+          ], 
+          credentialsId: 'nexus', 
+          groupId: 'com.opstree.salary', 
+          nexusUrl: '18.117.246.210:8081', 
+          nexusVersion: 'nexus3', 
+          protocol: 'http', 
+          repository: 'microservice-snapshot', 
+          version: '0.0.1-SNAPSHOT'
+        }
+      }
+    } 
+  }
+     
+  post {
+    always {
+      step([$class: 'CoberturaPublisher', autoUpdateHealth: false, autoUpdateStability: false, coberturaReportFile: '**/coverage.xml', failUnhealthy: false, failUnstable: false, maxNumberOfBuilds: 0, onlyStable: false, sourceEncoding: 'ASCII', zoomCoverageChart: false])
+      junit testResults: '**/target/surefire-reports/TEST-*.xml'
+      recordIssues enabledForFailure: true, tools: [mavenConsole(), java(), javaDoc()]
+      recordIssues enabledForFailure: true, tool: checkStyle()
+      recordIssues enabledForFailure: true, tool: findBugs()
+      recordIssues enabledForFailure: true, tool: pmdParser(pattern: '**/target/pmd.xml ')
+    }
+  }
 }
 ```
 
