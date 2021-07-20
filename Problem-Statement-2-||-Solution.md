@@ -55,6 +55,9 @@
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step3.1.4.png" width="750"></kbd>
 </div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step3.1.5.png" width="750"></kbd>
+</div>
 
 3.2: Create CodeBuild configuration file, CODEBUILD service  uses "buildspec.yaml" file for build configuration. Create a "buildspec.yaml" file in the root directory of repository and push the changes to git repository.
 
@@ -79,7 +82,7 @@ phases:
 
 **Step 4: Setup CODEDEPLOY projects to perform various tasks for CI**</br>
 
-4.1: Create "codeStability.yml" configuration file and create "CodeStability" CodeDeploy Project for the same. Keep the configuration same as above just change the buildspec congiguration file path.
+4.1: Create "codeStability.yml" configuration file and create "Sprint3HibernateCodeStability" CodeDeploy Project for the same. Keep the configuration same as above just change the buildspec congiguration file path.
 
 ```yaml
 version: 0.2
@@ -99,8 +102,11 @@ phases:
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.1.2.png" width="750"></kbd>
 </div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.1.3.png" width="750"></kbd>
+</div>
 
-4.2: Create "checkstyle.yml" configuration file and create "CheckStyle" CodeDeploy Project for the same. Creation of CheckStyle project will be similar to CodeStability step.
+4.2: Create "checkstyle.yml" configuration file and create "Sprint3HibernateCheckStyle" CodeDeploy Project for the same. Creation of CheckStyle project will be similar to CodeStability step.
 
 ```yaml
 version: 0.2
@@ -114,7 +120,11 @@ phases:
       - mvn checkstyle:checkstyle
 ```
 
-4.3: Create "findBugs.yml" configuration file and create "FindBugs" CodeDeploy Project for the same.
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.2.1.png" width="750"></kbd>
+</div>
+
+4.3: Create "findBugs.yml" configuration file and create "Sprint3HibernateFindBugs" CodeDeploy Project for the same.
 
 ```yaml
 version: 0.2
@@ -128,7 +138,11 @@ phases:
       - mvn findbugs:findbugs
 ```
 
-4.4: Create "pmd.yml" configuration file and create "PMD" CodeDeploy Project for the same.
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.3.1.png" width="750"></kbd>
+</div>
+
+4.4: Create "pmd.yml" configuration file and create "Sprint3HibernatePMD" CodeDeploy Project for the same.
 
 ```yaml
 version: 0.2
@@ -142,7 +156,7 @@ phases:
       - mvn pmd:pmd
 ```
 
-4.5: Create "unitTest.yml" configuration file and create "UnitTest" CodeDeploy Project for the same.
+4.5: Create "unitTest.yml" configuration file and create "Sprint3HibernateUnitTest" CodeDeploy Project for the same.
 
 ```yaml
 version: 0.2
@@ -156,7 +170,7 @@ phases:
       - mvn surefire-report:report 
 ```
 
-4.6: Create "cobertura.yml" configuration file and create "Cobertura" CodeDeploy Project for the same. In this step we have also added a section to publish our cobertura report
+4.6: Create "cobertura.yml" configuration file and create "Sprint3HibernateCobertura" CodeDeploy Project for the same. In this step we have also added a section to publish our cobertura report
 
 ```yaml
 version: 0.2
@@ -177,13 +191,13 @@ reports:
 ```
 
 <div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.6.1.png" width="750"></kbd>
-</div>
-<div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.6.2.png" width="750"></kbd>
 </div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.6.3.png" width="750"></kbd>
+</div>
 
-4.7: Create "publishArtifact.yml" configuration file and create "Publish_Artifact" CodeDeploy Project for the same. In this step we have also added a section where we have mentioned the artifact that will be generated in build step.
+4.7: Create "publishArtifact.yml" configuration file and create "Sprint3HibernatePublishArtifact" CodeDeploy Project for the same, there will be one update in the configuration, as now we will be publishing our Artifact we will have to provide an **s3 bucket to put the artifact** in. Also, in this step we have also added a section where we have mentioned the artifact that will be generated in build step.
 
 ```yaml
 version: 0.2
@@ -204,12 +218,12 @@ artifacts:
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.7.1.png" width="750"></kbd>
 </div>
 <div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.7.2.png" width="750"></kbd>
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.7.3.png" width="750"></kbd>
 </div>
 
 ### Setting up AWS CODEPIPELINE
 
-**Step 5: Setup our CODEPIPELINE project**: Browse CodePipeline and create your firt pipeline
+**Step 5: Setup our CODEPIPELINE project**: Browse CodePipeline and create your first pipeline
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step5.1.png" width="750"></kbd>
 </div>
@@ -222,3 +236,8 @@ artifacts:
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step5.4.png" width="750"></kbd>
 </div>
+
+**Step 6: Add Stages to pipeline**</br>
+
+6.1: Add Code stability stage, to do so, go to edit > Add stage > 
+
