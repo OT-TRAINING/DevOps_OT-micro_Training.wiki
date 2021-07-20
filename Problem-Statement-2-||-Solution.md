@@ -19,7 +19,7 @@
 </div>
 </br>
 
-**Step 2: Migrate code to git repository**</br>
+**Step 2: Migrate code of Employee-Application to git based repository on CodeCommit just created above **</br>
 
 2.1: Browse **IAM service > Users > [your user name] > Security credentials**
 <div align="center">
@@ -43,12 +43,15 @@
 **Step 3: Initializing our CODEBUILD project**</br>
 
 3.1: Browse CodeBuild and create your first build project.
+Intialize your project with providing source code repository and in our case it will be our CodeCommit repository.
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step3.1.1.png" width="750"></kbd>
 </div>
+ - Here we are providing an environment, with the standard and default configurations where all your build codes would run for your Employee-Application.
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step3.1.2.png" width="750"></kbd>
 </div>
+- Here we need Buildspec.yml configuration, which defines your phases. And after that we need to define do we need to publish artefacts or not. Here we will be using S3 bucket.
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step3.1.3.png" width="750"></kbd>
 </div>
