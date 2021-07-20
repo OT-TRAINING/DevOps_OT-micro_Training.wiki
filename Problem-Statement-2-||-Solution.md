@@ -31,7 +31,7 @@
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step2.2.png" width="750"></kbd>
 </div>
 
-2.3: Clone the git repository in your workspace using the generted HTTPS Git credentials
+2.3: Clone the git repository in your workspace using the generted HTTPS Git credentials [ In the solution we are using the approach of **HTTPS** url for cloning the repository but, we also have option of **SSH** to clone the repository ]
 
 2.4: Add the code to the clonned repository and push the changes to the repository.
 <div align="center">
@@ -155,6 +155,57 @@ phases:
       - cd salaryv2 
       - mvn surefire-report:report 
 ```
+
+4.6: Create "cobertura.yml" configuration file and create "Cobertura" CodeDeploy Project for the same. In this step we have also added a section to publish our cobertura report
+
+```yaml
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      java: corretto11
+  build:
+    commands:
+      - cd salaryv2 
+      - mvn cobertura:cobertura
+reports: 
+  CoberturaReports:
+    files:
+      - '**/*'
+    base-directory: 'salaryv2/target/site/cobertura' 
+    file-format: COBERTURAXML
+```
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.6.1.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.6.2.png" width="750"></kbd>
+</div>
+
+4.7: Create "publishArtifact.yml" configuration file and create "Publish_Artifact" CodeDeploy Project for the same. In this step we have also added a section where we have mentioned the artifact that will be generated in build step.
+
+```yaml
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      java: corretto11
+  build:
+    commands:
+      - cd salaryv2 
+      - mvn -Dmaven.test.failure.ignore=true package
+artifacts:
+  files:
+    - salaryv2/target/salary-0.0.1-SNAPSHOT.jar
+```
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.7.1.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.7.2.png" width="750"></kbd>
+</div>
 
 ### Setting up AWS CODEPIPELINE
 
