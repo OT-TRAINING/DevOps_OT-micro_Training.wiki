@@ -19,7 +19,7 @@
 </div>
 </br>
 
-**Step 2: Migrate code of Employee-Application to git based repository on CodeCommit just created above **</br>
+**Step 2: Migrate code to git repository**</br>
 
 2.1: Browse **IAM service > Users > [your user name] > Security credentials**
 <div align="center">
@@ -43,15 +43,12 @@
 **Step 3: Initializing our CODEBUILD project**</br>
 
 3.1: Browse CodeBuild and create your first build project.
-Intialize your project with providing source code repository and in our case it will be our CodeCommit repository.
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step3.1.1.png" width="750"></kbd>
 </div>
- - Here we are providing an environment, with the standard and default configurations where all your build codes would run for your Employee-Application.
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step3.1.2.png" width="750"></kbd>
 </div>
-- Here we need Buildspec.yml configuration, which defines your phases. And after that we need to define do we need to publish artefacts or not. Here we will be using S3 bucket.
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step3.1.3.png" width="750"></kbd>
 </div>
@@ -60,6 +57,7 @@ Intialize your project with providing source code repository and in our case it 
 </div>
 
 3.2: Create CodeBuild configuration file, CODEBUILD service  uses "buildspec.yaml" file for build configuration. Create a "buildspec.yaml" file in the root directory of repository and push the changes to git repository.
+
 ```yaml
 version: 0.2
 phases:
@@ -67,7 +65,8 @@ phases:
     commands:
       - echo "Welcome to opstree Labs"
 ```
-3.3: Start build for the CODEDEPLOY project
+
+3.3: Start build for the CodeDeploy project
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step3.3.1.png" width="750"></kbd>
 </div>
@@ -78,18 +77,97 @@ phases:
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step3.3.3.png" width="750"></kbd>
 </div>
 
+**Step 4: Setup CODEDEPLOY projects to perform various tasks for CI**</br>
+
+4.1: Create "codeStability.yml" configuration file and create "CodeStability" CodeDeploy Project for the same. Keep the configuration same as above just change the buildspec congiguration file path.
+
+```yaml
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      java: corretto11
+  build:
+    commands:
+      - cd salaryv2 
+      - mvn test
+```
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.1.1.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.1.2.png" width="750"></kbd>
+</div>
+
+4.2: Create "checkstyle.yml" configuration file and create "CheckStyle" CodeDeploy Project for the same. Creation of CheckStyle project will be similar to CodeStability step.
+
+```yaml
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      java: corretto11
+  build:
+    commands:
+      - cd salaryv2 
+      - mvn checkstyle:checkstyle
+```
+
+4.3: Create "findBugs.yml" configuration file and create "FindBugs" CodeDeploy Project for the same.
+
+```yaml
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      java: corretto11
+  build:
+    commands:
+      - cd salaryv2 
+      - mvn findbugs:findbugs
+```
+
+4.4: Create "pmd.yml" configuration file and create "PMD" CodeDeploy Project for the same.
+
+```yaml
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      java: corretto11
+  build:
+    commands:
+      - cd salaryv2 
+      - mvn pmd:pmd
+```
+
+4.5: Create "unitTest.yml" configuration file and create "UnitTest" CodeDeploy Project for the same.
+
+```yaml
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      java: corretto11
+  build:
+    commands:
+      - cd salaryv2 
+      - mvn surefire-report:report 
+```
+
 ### Setting up AWS CODEPIPELINE
 
-**Step 4: Setup our CODEPIPELINE project**: Browse CodePipeline and create your firt pipeline
+**Step 5: Setup our CODEPIPELINE project**: Browse CodePipeline and create your firt pipeline
 <div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.1.png" width="750"></kbd>
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step5.1.png" width="750"></kbd>
 </div>
 <div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.2.png" width="750"></kbd>
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step5.2.png" width="750"></kbd>
 </div>
 <div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.3.png" width="750"></kbd>
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step5.3.png" width="750"></kbd>
 </div>
 <div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step4.4.png" width="750"></kbd>
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step5.4.png" width="750"></kbd>
 </div>
