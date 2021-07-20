@@ -239,5 +239,65 @@ artifacts:
 
 **Step 6: Add Stages to pipeline**</br>
 
-6.1: Add Code stability stage, to do so, go to edit > Add stage > 
+6.1: Add manual approval action, to do so, go to edit > edit stage > add action group > Done
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step6.1.1.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step6.1.2.png" width="750"></kbd>
+</div>
 
+6.2.1: Add stage for Code stability Check, to do so, go to edit > add stage
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step6.2.1.png" width="750"></kbd>
+</div>
+
+6.2.2: Add action for stability check in CodestabilityCheck stage, to do so, go to edit > edit stage > add action group > Done
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step6.2.2.png" width="750"></kbd>
+</div>
+
+6.3.1: Add stage for Static Code Analysis, to do so, go to edit > add stage
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step6.3.1.png" width="750"></kbd>
+</div>
+
+6.3.2: Add action for checkstyle check in the StaticCodeAnalysis stage
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step6.3.2.png" width="750"></kbd>
+</div>
+
+6.3.3: Add action for find-bug check in the StaticCodeAnalysis stage
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step6.3.3.png" width="750"></kbd>
+</div>
+
+6.3.4: Add action for pmd check in the StaticCodeAnalysis stage
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step6.3.4.png" width="750"></kbd>
+</div>
+
+6.4.1: Add stage for Code Test Analysis
+
+6.4.2: Add action for unit test in the CodeTestAnalysis stage
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step6.4.2.png" width="750"></kbd>
+</div>
+
+6.4.2: Add action for unit test in the CodeTestAnalysis stage
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step6.4.3.png" width="750"></kbd>
+</div>
+
+6.5.1: Finally add stage to publish artifact
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step6.5.1.png" width="750"></kbd>
+</div>
+
+### Final Pipeline
+
+This pipeline will be invoked on every comming but will require a manual approval in order to proceed to the next stages
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day2step7.png" width="750"></kbd>
+</div>
