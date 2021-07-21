@@ -21,7 +21,7 @@ In this lab we will try to explore the concept configuration Management using An
 
 - Write an ElasticSearch Role for Java installation onto different OS, it should have the capability to setup any version of Java of user choice. For reference, [check this](https://galaxy.ansible.com/opstree_devops/elasticsearch)
 
-- Try setting up your Salary Application on remote host using Ansible.
+- Deploy your Salary Application on remote host using Ansible.
 
 
 
