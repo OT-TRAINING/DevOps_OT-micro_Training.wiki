@@ -84,11 +84,11 @@ sudo docker exec -it controlserver bash #To log in the control server container
 5.2: Move to /src directory and perform following command
 
 ```bash
-./setup.sh -h #To list possible commands 
-./setup.sh -p #To ping all servers from control server
+./setup.sh -h   #To list possible commands 
+./setup.sh -p   #To ping all servers from control server
 ./setup.sh -cg1 #To create user1 & user2 in group1 VM’s
 ./setup.sh -cg2 #To create user3 & user4 in group2 VM’s
-./setup.sh -n #To instll nginx on all servers
+./setup.sh -n   #To instll nginx on all servers
 ```
 
 5.3: Exit from container Perform cleanup
