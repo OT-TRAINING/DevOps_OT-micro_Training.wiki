@@ -4,7 +4,7 @@
 
 - Write an ElasticSearch Role for Java installation onto different OS, it should have the capability to setup any version of Java of user choice. For reference, check this
 
-- Try setting up your Salary Application on remote host using Ansible.
+- Try setting up Salary Application on remote host using Ansible.
 
 ## Solution
 
