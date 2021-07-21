@@ -58,8 +58,8 @@ sudo docker exec -it controlserver bash #To log in the control server container
 4.2: Move to /src directory and perform following command
 
 ```bash
-./ansibleBootstrapScript.sh -h #To list possible commands 
-./ansibleBootstrapScript.sh -l #To list content in /tmp directory
+./ansibleBootstrapScript.sh -h            #To list possible commands 
+./ansibleBootstrapScript.sh -l            #To list content in /tmp directory
 ./ansibleBootstrapScript.sh -c <filename> #To create file in /tmp directory
 ./ansibleBootstrapScript.sh -p <filename> #To print content of file in /tmp directory
 ./ansibleBootstrapScript.sh -d <filename> #To delete file from /tmp directory
