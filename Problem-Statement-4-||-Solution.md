@@ -7,16 +7,16 @@ user@opstree:~/opstree/terraform$ tree
 .
 ├── albExternal.tf
 ├── albInternal.tf
+├── alb-targetgroup.tf
 ├── ASG-Backend.tf
 ├── ASG-Frontend.tf
+├── bashionHost.tf
+├── bashion-security-group.tf
 ├── IGW.tf
-├── instanceprofile.tf
 ├── launchtemplate-FrontEnd.tf
 ├── launchTemplateSalary.tf
-├── launchtemplate.tf
 ├── nat.tf
 ├── output.tf
-├── providers.tf
 ├── provider.tf
 ├── routeTablePrivate.tf
 ├── routeTablePublic.tf
@@ -25,17 +25,13 @@ user@opstree:~/opstree/terraform$ tree
 ├── vars.tf
 └── vpc.tf
 
-0 directories, 19 files
-
-
-0 directories, 5 filesprovider.tf
 ```
 
-Step 1 : Setup directory accorgind to the above mentioned directory structure.
+Step 1 : Create a terraform directory
 
 ```bash
 mkdir terraform
-touch terraform/backend.tf terraform/main.tf terraform/output.tf terraform/provider.tf terraform/vars.tf
+cd terraform
 ```
 
 - output.tf : In this file we are mentioning the output which act as the return value for the terraform module.
@@ -46,7 +42,7 @@ touch terraform/backend.tf terraform/main.tf terraform/output.tf terraform/provi
 
 - Rest all the files contain the main infrastructure code that is to setup on cloud resources with the help of resource and module terrform plugins.
 
-Step 2: Create VPC
+Step 2 : Create VPC
 
 2.1: Create output.tf
 
@@ -135,4 +131,149 @@ terraform fmt #(Optional)The terraform fmt command is used to rewrite Terraform 
 terraform validate #(Optional)Validate command validates the configuration files in a directory, referring only to the configuration and not accessing any remote services.
 terraform plan #Plan command creates an execution plan
 terraform apply #Apply command is used to execute terraform code
+```
+
+Step 3 : Create IGW
+
+[ Now as we have already created provider.tf, output.tf and vars.tf, we willjust use them from now on ]
+
+3.1: Create IGW.tf
+
+```hcl
+resource "aws_internet_gateway" "igw" {
+  vpc_id = aws_vpc.VPC.id
+}
+```
+
+Step 4: Create subnets
+
+4.1: Create subnet.tf
+
+```hcl
+#Private subnet in AZ1
+resource "aws_subnet" "subnet1" {
+  vpc_id                  = aws_vpc.VPC.id
+  cidr_block              = var.subnet1_cidr
+  availability_zone       = var.az_zone1
+  map_public_ip_on_launch = var.map_public_ip_on_launch
+  tags                    = var.subnet_tag
+}
+
+#Public subnet in AZ1
+resource "aws_subnet" "subnet2" {
+  vpc_id                  = aws_vpc.VPC.id
+  cidr_block              = var.subnet2_cidr
+  availability_zone       = var.az_zone1
+  map_public_ip_on_launch = var.map_ip_on_launch
+  tags                    = var.subnet_tag
+}
+
+#Private subnet in AZ2
+resource "aws_subnet" "subnet1-AZ2" {
+  vpc_id                  = aws_vpc.VPC.id
+  cidr_block              = var.subnet1_cidr-AZ2
+  availability_zone       = var.az_zone2
+  map_public_ip_on_launch = var.map_public_ip_on_launch
+  tags                    = var.subnet_tag
+}
+
+#Public subnet in AZ2
+resource "aws_subnet" "subnet2-AZ2" {
+  vpc_id                  = aws_vpc.VPC.id
+  cidr_block              = var.subnet2_cidr-AZ2
+  availability_zone       = var.az_zone2
+  map_public_ip_on_launch = var.map_ip_on_launch
+  tags                    = var.subnet_tag
+}
+```
+
+4.2: Append following variables in var.tf
+
+```hcl
+variable "subnet1_cidr" {
+  type        = string
+  description = "The CIDR block for the subnet"
+  default     = "10.0.1.0/24"
+}
+variable "subnet2_cidr" {
+  type        = string
+  description = "The CIDR block for the subnet"
+  default     = "10.0.2.0/24"
+}
+variable "subnet1_cidr-AZ2" {
+  type        = string
+  description = "The CIDR block for the subnet"
+  default     = "10.0.3.0/24"
+}
+variable "subnet2_cidr-AZ2" {
+  type        = string
+  description = "The CIDR block for the subnet"
+  default     = "10.0.4.0/24"
+}
+variable "az_zone1" {
+  type        = string
+  description = "The availability zone for the subnet"
+  default     = "us-west-1a"
+}
+variable "az_zone2" {
+  type        = string
+  description = "The availability zone for the subnet"
+  default     = "us-west-1b"
+}
+variable "map_public_ip_on_launch" {
+  type        = bool
+  description = "It indicates that instances launched into the subnet should be assigned a public IP address. Setting it to 'true' will create public subnet"
+  default     = false
+}
+variable "map_ip_on_launch" {
+  type        = bool
+  description = "It indicates that instances launched into the subnet should be assigned a public IP address. Setting it to 'true' will create public subnet"
+  default     = true
+}
+variable "subnet_tag" {
+  type        = map(string)
+  description = "A map of tags to assign to the resource"
+  default = {
+    "Name" = "subnet"
+  }
+}
+```
+
+Step 5 : Create public route table
+
+5.1: Create routeTablePublic.tf
+
+```hcl
+resource "aws_route_table" "route_table" {
+  vpc_id = aws_vpc.VPC.id
+  tags   = var.tags
+}
+
+resource "aws_route_table_association" "rt-association" {
+  route_table_id = aws_route_table.route_table.id
+  subnet_id      = aws_subnet.subnet2-AZ2.id
+}
+
+resource "aws_route_table_association" "rt-Association" {
+  route_table_id = aws_route_table.route_table.id
+  subnet_id      = aws_subnet.subnet2.id
+}
+
+resource "aws_route" "routing-igw" {
+  route_table_id         = aws_route_table.route_table.id
+  destination_cidr_block = "0.0.0.0/0"
+  gateway_id             = aws_internet_gateway.igw.id
+}
+```
+
+5.2: Append following variables in var.tf
+
+```hcl
+variable "tags" {
+  type        = map(string)
+  description = "Tags given to the Route Table"
+  default = {
+    "Name" = "Route-Table-public"
+  }
+}
 ```
