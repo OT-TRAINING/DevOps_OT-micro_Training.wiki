@@ -145,6 +145,14 @@ resource "aws_internet_gateway" "igw" {
 }
 ```
 
+3.2: Execute terrform code
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
 Step 4: Create subnets
 
 4.1: Create subnet.tf
@@ -239,6 +247,14 @@ variable "subnet_tag" {
 }
 ```
 
+4.3: Execute terrform code
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
 Step 5 : Create public route table
 
 5.1: Create routeTablePublic.tf
@@ -266,7 +282,7 @@ resource "aws_route" "routing-igw" {
 }
 ```
 
-5.2: Append following variables in var.tf
+5.2: Append following variable in var.tf
 
 ```hcl
 variable "tags" {
@@ -276,4 +292,204 @@ variable "tags" {
     "Name" = "Route-Table-public"
   }
 }
+```
+
+5.3: Execute terrform code
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+Step 6 : Create NAT gateway
+
+6.1: Create nat.tf
+
+```hcl
+resource "aws_eip" "eip" {
+  vpc = true
+}
+
+resource "aws_nat_gateway" "ngw" {
+  subnet_id     = aws_subnet.subnet2.id
+  allocation_id = aws_eip.eip.id
+}
+```
+
+6.2: Execute terrform code
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+Step 7 : Create Private Route Table
+
+7.1: Create routeTablePrivate.tf
+
+```hcl
+resource "aws_route_table" "route_table-pvt" {
+  vpc_id = aws_vpc.VPC.id
+  tags   = var.tag-private
+}
+
+resource "aws_route_table_association" "rt-association-pvt" {
+  route_table_id = aws_route_table.route_table-pvt.id
+  subnet_id      = aws_subnet.subnet1.id
+}
+
+resource "aws_route_table_association" "rt-Association-pvt1" {
+  route_table_id = aws_route_table.route_table.id
+  subnet_id      = aws_subnet.subnet1-AZ2.id
+}
+
+resource "aws_route" "route" {
+  route_table_id         = aws_route_table.route_table-pvt.id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.ngw.id
+}
+```
+
+7.2: Append following variable in var.tf
+
+```hcl
+variable "tag-private" {
+  type        = map(string)
+  description = "Tags given to the Route Table"
+  default = {
+    "Name" = "Route-Table-private"
+  }
+}
+```
+
+7.3: Execute terrform code
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+Step 8 : Create Security Groups
+
+8.1: Create security-group.tf
+
+```hcl
+resource "aws_security_group" "alb1-sg" {
+  name   = "alb1-sg"
+  vpc_id = aws_vpc.VPC.id
+
+  ingress {
+    description = "Opening port 80 for a single ip"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = var.whitelisted-ip
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "alb1-sg"
+  }
+}
+
+resource "aws_security_group" "asg1-sg" {
+  name   = "asg1-sg"
+  vpc_id = aws_vpc.VPC.id
+
+  ingress {
+    description = "Opening port 80 for a single ip"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    security_groups = [aws_security_group.alb1-sg.id]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "asg1-sg"
+  }
+}
+
+
+resource "aws_security_group" "alb2-sg" {
+  name   = "alb2-sg"
+  vpc_id = aws_vpc.VPC.id
+
+  ingress {
+    description = "Opening port 80 for a single ip"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    security_groups = [aws_security_group.asg1-sg.id]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "alb2-sg"
+  }
+}
+
+
+resource "aws_security_group" "asg2-sg" {
+  name   = "asg2-sg"
+  vpc_id = aws_vpc.VPC.id
+
+  ingress {
+    description = "Opening port 80 for a single ip"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    security_groups = [aws_security_group.alb2-sg.id]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "asg2-sg"
+  }
+}
+```
+
+8.2: Append following variables in var.tf
+
+```hcl
+variable "whitelisted-ip" {
+  type        = list(string)
+  description = "IP address allowed to access ALB at port 80"
+  default     = ["0.0.0.0/0"]
+}
+```
+
+8.3: Execute terrform code
+
+```bash
+terraform init
+terraform plan
+terraform apply
 ```
