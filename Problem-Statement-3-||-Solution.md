@@ -75,7 +75,9 @@ Similarly, for ES we have used the Opstree ES Role to setup on our remote machin
 ```
 And run your playbook : ``ansible-playbook playbook.yml -I host``
 
+<img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/ansible2.png" >
 
+<img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/ansible1.png" >
 
 
 Now, its time setup our Salary Application on our Remote Hosts, what we need to run our Salary application is the salary-0.0.1-SNAPSHOT.jar.
@@ -164,3 +166,6 @@ And now once again run the playbook :
 
 ``ansible-playbook playbook.yml -I host``
 
+<img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/ansible3.png" >
+
+<img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/ansible4.png" >
