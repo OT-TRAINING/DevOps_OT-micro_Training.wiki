@@ -135,7 +135,7 @@ terraform apply #Apply command is used to execute terraform code
 
 Step 3 : Create IGW
 
-[ Now as we have already created provider.tf, output.tf and vars.tf, we willjust use them from now on ]
+[ Note: As we have already created provider.tf, output.tf and vars.tf, we will just use them from now on ]
 
 3.1: Create IGW.tf
 
