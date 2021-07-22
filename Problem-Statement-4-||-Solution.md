@@ -2,30 +2,11 @@
 
 **Directory Structure:**
 
-```bash
-user@opstree:~/opstree/terraform$ tree
-.
-├── albExternal.tf
-├── albInternal.tf
-├── alb-targetgroup.tf
-├── ASG-Backend.tf
-├── ASG-Frontend.tf
-├── bastionHost.tf
-├── bastion-security-group.tf
-├── IGW.tf
-├── launchtemplate-FrontEnd.tf
-├── launchTemplateSalary.tf
-├── nat.tf
-├── output.tf
-├── provider.tf
-├── routeTablePrivate.tf
-├── routeTablePublic.tf
-├── security-group.tf
-├── subnet.tf
-├── vars.tf
-└── vpc.tf
 
-```
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/directory-structure.png" width="750"></kbd>
+</div>
+
 
 [Terraform documentation for AWS provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
 
@@ -179,7 +160,6 @@ resource "aws_internet_gateway" "igw" {
 **3.2: Execute terrform code**
 
 ```bash
-terraform init
 terraform plan
 terraform apply
 ```
@@ -281,7 +261,6 @@ variable "subnet_tag" {
 **4.3: Execute terrform code**
 
 ```bash
-terraform init
 terraform plan
 terraform apply
 ```
@@ -328,7 +307,6 @@ variable "tags" {
 **5.3: Execute terrform code**
 
 ```bash
-terraform init
 terraform plan
 terraform apply
 ```
@@ -351,7 +329,6 @@ resource "aws_nat_gateway" "ngw" {
 **6.2: Execute terrform code**
 
 ```bash
-terraform init
 terraform plan
 terraform apply
 ```
@@ -398,7 +375,6 @@ variable "tag-private" {
 **7.3: Execute terrform code**
 
 ```bash
-terraform init
 terraform plan
 terraform apply
 ```
@@ -520,7 +496,6 @@ variable "whitelisted-ip" {
 **8.3: Execute terrform code**
 
 ```bash
-terraform init
 terraform plan
 terraform apply
 ```
@@ -564,7 +539,6 @@ variable "external" {
 **9.3: Execute terrform code**
 
 ```bash
-terraform init
 terraform plan
 terraform apply
 ```
@@ -607,7 +581,6 @@ variable "internal" {
 **10.3: Execute terrform code**
 
 ```bash
-terraform init
 terraform plan
 terraform apply
 ```
@@ -658,7 +631,6 @@ variable "key_name" {
 **11.3: Execute terrform code**
 
 ```bash
-terraform init
 terraform plan
 terraform apply
 ```
@@ -708,7 +680,6 @@ variable "image_id_salary" {
 **12.3: Execute terrform code**
 
 ```bash
-terraform init
 terraform plan
 terraform apply
 ```
@@ -780,7 +751,6 @@ resource "aws_lb_listener" "listener-internal" {
 **13.2: Execute terrform code**
 
 ```bash
-terraform init
 terraform plan
 terraform apply
 ```
@@ -815,7 +785,6 @@ resource "aws_autoscaling_group" "FrontEnd-ASG" {
 **14.2: Execute terrform code**
 
 ```bash
-terraform init
 terraform plan
 terraform apply
 ```
@@ -849,7 +818,6 @@ resource "aws_autoscaling_group" "Backend-ASG-LaunchTem" {
 **15.2: Execute terrform code**
 
 ```bash
-terraform init
 terraform plan
 terraform apply
 ```
@@ -894,7 +862,6 @@ variable "bastion_sg" {
 **16.3: Execute terrform code**
 
 ```bash
-terraform init
 terraform plan
 terraform apply
 ```
@@ -935,7 +902,6 @@ variable "associate_public_ip" {
 **17.3: Execute terrform code**
 
 ```bash
-terraform init
 terraform plan
 terraform apply
 ```
