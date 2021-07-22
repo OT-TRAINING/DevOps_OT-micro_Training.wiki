@@ -1,6 +1,6 @@
 # Solution || Day 4
 
-Directory Structure:
+**Directory Structure:**
 
 ```bash
 user@opstree:~/opstree/terraform$ tree
@@ -34,13 +34,13 @@ mkdir terraform
 cd terraform
 ```
 
-- output.tf : In this file we are mentioning the output which act as the return value for the terraform module.
+- **output.tf** : In this file we are mentioning the output which act as the return value for the terraform module.
 
-- provider.tf : It contains the providers section that is the most important part of terraform code as terraform relies on plugins called "providers" to interact with cloud providers, SaaS providers, and other APIs.
+- **provider.tf** : It contains the providers section that is the most important part of terraform code as terraform relies on plugins called "providers" to interact with cloud providers, SaaS providers, and other APIs.
 
-- vars.tf : In this file we will mention the parameters that will be used as arguments by multiple resources and modules. Allowing us to customize code without modifying our source code.
+- **vars.tf** : In this file we will mention the parameters that will be used as arguments by multiple resources and modules. Allowing us to customize code without modifying our source code.
 
-- Rest all the files contain the main infrastructure code that is to setup on cloud resources with the help of resource and module terrform plugins.
+- Rest all **.tf** files contain the main infrastructure code that is to setup on cloud resources with the help of resource and module terrform plugins.
 
 ## Step 2 : Create VPC
 
