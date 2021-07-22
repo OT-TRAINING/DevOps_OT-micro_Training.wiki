@@ -1,4 +1,4 @@
-# Solution || Day 3
+# Solution || Day 4
 
 Directory Structure:
 
@@ -10,8 +10,8 @@ user@opstree:~/opstree/terraform$ tree
 ├── alb-targetgroup.tf
 ├── ASG-Backend.tf
 ├── ASG-Frontend.tf
-├── bashionHost.tf
-├── bashion-security-group.tf
+├── bastionHost.tf
+├── bastion-security-group.tf
 ├── IGW.tf
 ├── launchtemplate-FrontEnd.tf
 ├── launchTemplateSalary.tf
@@ -27,7 +27,7 @@ user@opstree:~/opstree/terraform$ tree
 
 ```
 
-Step 1 : Create a terraform directory
+## Step 1 : Create a terraform directory
 
 ```bash
 mkdir terraform
@@ -42,9 +42,9 @@ cd terraform
 
 - Rest all the files contain the main infrastructure code that is to setup on cloud resources with the help of resource and module terrform plugins.
 
-Step 2 : Create VPC
+## Step 2 : Create VPC
 
-2.1: Create output.tf
+**2.1: Create output.tf**
 
 ```hcl
 output "vpc_id" {
@@ -54,13 +54,9 @@ output "vpc_id" {
 output "vpc_cidr" {
   value = aws_vpc.VPC.cidr_block
 }
-
-output "launch_template_id" {
-  value = aws_launch_template.default_launch_template.id
-}
 ```
 
-2.2: Create provider.tf
+**2.2: Create provider.tf**
 
 ```hcl
 terraform {
@@ -79,7 +75,7 @@ provider "aws" {
 }
 ```
 
-2.3: Create vpc.tf
+**2.3: Create vpc.tf**
 
 ```hcl
 resource "aws_vpc" "VPC" {
@@ -91,7 +87,7 @@ resource "aws_vpc" "VPC" {
 }
 ```
 
-2.4: Create vars.tf
+**2.4: Create vars.tf**
 
 ```hcl
 variable "cidr" {
@@ -123,7 +119,7 @@ variable "dns_hostnames" {
 }
 ```
 
-2.5: Execute terrform code
+**2.5: Execute terrform code**
 
 ```bash
 terraform init #This command performs initialization steps to prepare the current working directory for use with Terraform. 
@@ -133,11 +129,11 @@ terraform plan #Plan command creates an execution plan
 terraform apply #Apply command is used to execute terraform code
 ```
 
-Step 3 : Create IGW
+## Step 3 : Create internet gateway(IGW)
 
 [ Note: As we have already created provider.tf, output.tf and vars.tf, we will just use them from now on ]
 
-3.1: Create IGW.tf
+**3.1: Create IGW.tf**
 
 ```hcl
 resource "aws_internet_gateway" "igw" {
@@ -145,7 +141,7 @@ resource "aws_internet_gateway" "igw" {
 }
 ```
 
-3.2: Execute terrform code
+**3.2: Execute terrform code**
 
 ```bash
 terraform init
@@ -153,9 +149,9 @@ terraform plan
 terraform apply
 ```
 
-Step 4: Create subnets
+## Step 4: Create 2 subnets and 2 private subnets distributed in different availability zone.
 
-4.1: Create subnet.tf
+**4.1: Create subnet.tf**
 
 ```hcl
 #Private subnet in AZ1
@@ -195,7 +191,7 @@ resource "aws_subnet" "subnet2-AZ2" {
 }
 ```
 
-4.2: Append following variables in var.tf
+**4.2: Append following variables in var.tf**
 
 ```hcl
 variable "subnet1_cidr" {
@@ -247,7 +243,7 @@ variable "subnet_tag" {
 }
 ```
 
-4.3: Execute terrform code
+**4.3: Execute terrform code**
 
 ```bash
 terraform init
@@ -255,9 +251,9 @@ terraform plan
 terraform apply
 ```
 
-Step 5 : Create public route table
+## Step 5 : Create public route table
 
-5.1: Create routeTablePublic.tf
+**5.1: Create routeTablePublic.tf**
 
 ```hcl
 resource "aws_route_table" "route_table" {
@@ -282,7 +278,7 @@ resource "aws_route" "routing-igw" {
 }
 ```
 
-5.2: Append following variable in var.tf
+**5.2: Append following variable in var.tf**
 
 ```hcl
 variable "tags" {
@@ -294,7 +290,7 @@ variable "tags" {
 }
 ```
 
-5.3: Execute terrform code
+**5.3: Execute terrform code**
 
 ```bash
 terraform init
@@ -302,9 +298,9 @@ terraform plan
 terraform apply
 ```
 
-Step 6 : Create NAT gateway
+## Step 6 : Create NAT gateway
 
-6.1: Create nat.tf
+**6.1: Create nat.tf**
 
 ```hcl
 resource "aws_eip" "eip" {
@@ -317,7 +313,7 @@ resource "aws_nat_gateway" "ngw" {
 }
 ```
 
-6.2: Execute terrform code
+**6.2: Execute terrform code**
 
 ```bash
 terraform init
@@ -325,9 +321,9 @@ terraform plan
 terraform apply
 ```
 
-Step 7 : Create Private Route Table
+## Step 7 : Create private route table
 
-7.1: Create routeTablePrivate.tf
+**7.1: Create routeTablePrivate.tf**
 
 ```hcl
 resource "aws_route_table" "route_table-pvt" {
@@ -352,7 +348,7 @@ resource "aws_route" "route" {
 }
 ```
 
-7.2: Append following variable in var.tf
+**7.2: Append following variable in var.tf**
 
 ```hcl
 variable "tag-private" {
@@ -364,7 +360,7 @@ variable "tag-private" {
 }
 ```
 
-7.3: Execute terrform code
+**7.3: Execute terrform code**
 
 ```bash
 terraform init
@@ -372,9 +368,9 @@ terraform plan
 terraform apply
 ```
 
-Step 8 : Create Security Groups
+## Step 8 : Create security groups
 
-8.1: Create security-group.tf
+**8.1: Create security-group.tf**
 
 ```hcl
 resource "aws_security_group" "alb1-sg" {
@@ -476,7 +472,7 @@ resource "aws_security_group" "asg2-sg" {
 }
 ```
 
-8.2: Append following variables in var.tf
+**8.2: Append following variable in var.tf**
 
 ```hcl
 variable "whitelisted-ip" {
@@ -486,7 +482,422 @@ variable "whitelisted-ip" {
 }
 ```
 
-8.3: Execute terrform code
+**8.3: Execute terrform code**
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+## Step 9: Create public application load balancer
+
+**9.1 Create albExternal.tf**
+
+```hcl
+resource "aws_lb" "ALB" {
+  name               = var.ALB
+  internal           = var.external
+  load_balancer_type = "application"
+  security_groups    = [aws_security_group.alb1-sg.id]
+  subnets            = [aws_subnet.subnet2.id, aws_subnet.subnet2-AZ2.id]
+
+  enable_deletion_protection = false
+    
+  tags = {
+    Environment = "External"
+  }
+}
+```
+
+**9.2: Append following variables in var.tf**
+
+```hcl
+variable "ALB" {
+  type        = string
+  description = "Name of external ALB"
+  default     = "aws-ALB"
+}
+variable "external" {
+  type        = bool
+  description = "Specify whether ALB is internal or not"
+  default     = false
+}
+
+```
+
+**9.3: Execute terrform code**
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+## Step 10: Create private application load balancer
+
+**10.1: Create albInternal.tf**
+
+```hcl
+resource "aws_lb" "alb" {
+  name               = var.alb
+  internal           = var.internal
+  load_balancer_type = "application"
+  security_groups    = [aws_security_group.alb2-sg.id]
+  subnets            = [aws_subnet.subnet1.id, aws_subnet.subnet1-AZ2.id]
+
+  enable_deletion_protection = false
+
+  tags = {
+    Environment = "Internal"
+  }
+}
+```
+
+**10.2: Append following variables in var.tf**
+
+```hcl
+variable "alb" {
+  type        = string
+  description = "Name of the application load balancer"
+  default     = "aws-alb"
+}
+variable "internal" {
+  type        = bool
+  description = "Specify whether ALB is internal or not"
+  default     = true
+}
+```
+
+**10.3: Execute terrform code**
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+## Step 11: Create frontend launch template
+
+**11.1 create launchtemplate-FrontEnd.tf**
+
+```hcl
+resource "aws_launch_template" "default_launch_template" {
+  name = var.launch-template
+
+  image_id      = var.image_id
+  instance_type = var.instance_type
+  key_name      = var.key_name
+  vpc_security_group_ids = [aws_security_group.asg1-sg.id]
+  tags = {
+    Name = "EC2_instance_FrontEnd"
+  }
+}
+```
+
+**11.2: Append following variables in var.tf**
+
+```hcl
+variable "launch-template" {
+  type        = string
+  description = "Name of launch template"
+  default     = "ec2-template"
+}
+variable "image_id" {
+  type        = string
+  description = "Image Id"
+  default     = "ami-0d382e80be7ffdae5"
+}
+variable "instance_type" {
+  type        = string
+  description = "type of instance"
+  default     = "t2.micro"
+}
+variable "key_name" {
+  type        = string
+  description = "key name"
+  default     = "test"
+}
+```
+
+**11.3: Execute terrform code**
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+## Step 12 : Create salary launch template
+
+**12.1: Create launchTemplateSalary.tf**
+
+```hcl
+resource "aws_launch_template" "salary_launch_template" {
+  name = var.salary-launch-template
+  image_id      = var.image_id_salary
+  instance_type = var.instance_type_salary
+  key_name      = var.key_name_Salary
+    vpc_security_group_ids = [aws_security_group.asg2-sg.id]
+  tags = {
+    Name = "EC2_instance_Salary"
+  }
+}
+```
+
+**12.2: Append following variables in var.tf**
+
+```hcl
+variable "salary-launch-template" {
+  type        = string
+  description = "Name of launch template(salary)"
+  default     = "ec2-template-salary"
+}
+variable "key_name_Salary" {
+  type        = string
+  description = "key name"
+  default     = "test" #This key pair must exist in AWS
+}
+variable "instance_type_salary" {
+  type        = string
+  description = "type of instance"
+  default     = "t2.micro"
+}
+variable "image_id_salary" {
+  type        = string
+  description = "Image Id"
+  default     = "ami-0d382e80be7ffdae5"
+}
+```
+
+**12.3: Execute terrform code**
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+## Step 13 : Create target group to be associated to pulic and private load balancer.
+
+**13.1: Create alb-targetgroup.tf**
+
+```hcl
+resource "aws_lb_target_group" "alb-targetGroup" {
+  vpc_id               = aws_vpc.VPC.id
+  port                 = 80
+  protocol_version     = "HTTP1"
+  protocol             = "HTTP"
+  target_type          = "instance"
+  health_check {
+    unhealthy_threshold = 2
+    healthy_threshold   = 2
+    timeout             = 3
+    interval = 30
+    path = "/"
+    protocol = "HTTP"
+  }
+  tags = {
+    Name = "tf_target_group"
+  }
+}
+
+resource "aws_lb_listener" "listener" {
+  load_balancer_arn = aws_lb.ALB.arn
+  port              = "80"
+  protocol          = "HTTP"
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.alb-targetGroup.arn
+  }
+}
+
+resource "aws_lb_target_group" "alb-targetGroup-internal" {
+  vpc_id               = aws_vpc.VPC.id
+  port                 = 80
+  protocol_version     = "HTTP1"
+  protocol             = "HTTP"
+  target_type          = "instance"
+  health_check {
+    unhealthy_threshold = 2
+    healthy_threshold   = 2
+    timeout             = 3
+    interval = 30
+    path = "/"
+    protocol = "HTTP"
+  }
+  tags = {
+    Name = "tf_target_group-internal"
+  }
+}
+
+resource "aws_lb_listener" "listener-internal" {
+  load_balancer_arn = aws_lb.alb.arn
+  port              = "80"
+  protocol          = "HTTP"
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.alb-targetGroup-internal.arn
+  }
+}
+```
+
+**13.2: Execute terrform code**
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+## Step 14: Create frontend auto scaling group
+
+**14.1: Create ASG-Frontend.tf**
+
+```hcl
+resource "aws_autoscaling_group" "FrontEnd-ASG" {
+  name                      = "terraform-test-frontend"
+  max_size                  = 2
+  min_size                  = 1
+  health_check_grace_period = 60
+  health_check_type         = "ELB"
+  desired_capacity          = 1
+  force_delete              = true
+    launch_template {
+    id      = aws_launch_template.default_launch_template.id
+    version = "$Latest"
+  }
+  vpc_zone_identifier       = [aws_subnet.subnet1.id, aws_subnet.subnet1-AZ2.id]
+
+  capacity_rebalance = false
+  default_cooldown   = 120
+  target_group_arns = [aws_lb_target_group.alb-targetGroup.arn]
+  termination_policies      = ["default"]
+  wait_for_capacity_timeout = 0
+}
+```
+
+**14.2: Execute terrform code**
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+## Step 15: Create salary auto scaling group
+
+**15.1 Create ASG-Salary.tf**
+
+```hcl
+resource "aws_autoscaling_group" "Backend-ASG-LaunchTem" {
+  name                      = "terraform-test-backend"
+  max_size                  = 2
+  min_size                  = 1
+  health_check_grace_period = 60
+  health_check_type         = "ELB"
+  desired_capacity          = 1
+  force_delete              = true
+    launch_template {
+    id      = aws_launch_template.salary_launch_template.id
+    version = "$Latest"
+  }
+  vpc_zone_identifier       = [aws_subnet.subnet1.id, aws_subnet.subnet1-AZ2.id]
+  capacity_rebalance = false
+  default_cooldown   = 120
+  target_group_arns = [aws_lb_target_group.alb-targetGroup-internal.arn]
+  termination_policies      = ["default"]
+  wait_for_capacity_timeout = 0
+}
+```
+
+**15.2: Execute terrform code**
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+## Step 16 : Create bastion security group
+
+**16.1: Create bastion-security-group.tf**
+
+```hcl
+resource "aws_security_group" "bastion_sg" {
+  name   = var.bastion_sg
+  vpc_id = aws_vpc.VPC.id
+  ingress {
+    description = "Opening port 22 for bastion host"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  tags = {
+    Name = "bastion_sg"
+  }
+}
+```
+
+**16.2: Append following variable in var.tf**
+
+```hcl
+variable "bastion_sg" {
+  type = string
+  description = "Name of Security Group for bastion host"
+  default = "Bastion_Security_Group"
+}
+```
+
+**16.3: Execute terrform code**
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+## Step 17 : Create bastion host
+
+**17.1 Create bastionHost.tf**
+
+```hcl
+resource "aws_instance" "bastion" {
+  ami                         = var.ami
+  instance_type               = var.instance_type
+  associate_public_ip_address = var.associate_public_ip
+  subnet_id                   = aws_subnet.subnet2.id
+  key_name                    = var.key_name
+  vpc_security_group_ids      = [aws_security_group.bastion_sg.id]
+  tags = {
+    Name = "Bastion_Host"
+  }
+}
+```
+
+**17.2: Append following variable in var.tf**
+
+```hcl
+variable "ami" {
+  type        = string
+  description = "Bashion AMI"
+  default     = "ami-0d382e80be7ffdae5"
+}
+variable "associate_public_ip" {
+  type = bool
+  description = "Specifies whether to associate public IP or not"
+  default = true
+}
+```
+
+**17.3: Execute terrform code**
 
 ```bash
 terraform init
