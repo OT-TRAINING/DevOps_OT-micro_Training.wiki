@@ -2,11 +2,10 @@
 
 **Directory Structure:**
 
-
 <div align="left">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/directory-structure.png" width="250"></kbd>
 </div>
-
+</br>
 
 [Terraform documentation for AWS provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
 
@@ -25,18 +24,44 @@ cd terraform
 
 - Rest all **.tf** files contain the main infrastructure code that is to setup on cloud resources with the help of resource and module terrform plugins.
 
-## Step 2 : Create VPC
+## Step 2: Create 2 subnets and 2 private subnets distributed in different availability zone.
 
 **2.1: Create output.tf**
 
 ```hcl
-output "vpc_id" {
-  value = aws_vpc.VPC.id
+output "subnet1_id" {
+  value = aws_subnet.subnet1.id
 }
 
-output "vpc_cidr" {
-  value = aws_vpc.VPC.cidr_block
+output "subnet1_cidr" {
+  value = aws_subnet.subnet1.cidr_block
 }
+
+output "subnet2_id" {
+  value = aws_subnet.subnet2.id
+}
+
+output "subnet2_cidr" {
+  value = aws_subnet.subnet2.cidr_block
+}
+
+output "subnet1_AZ2_id" {
+  value = aws_subnet.subnet1-AZ2.id
+}
+
+output "subnet1_AZ2_cidr" {
+  value = aws_subnet.subnet1-AZ2.cidr_block
+}
+
+output "subnet2_AZ2_id" {
+  value = aws_subnet.subnet2-AZ2.id
+}
+
+output "subnet2_AZ2_cidr" {
+  value = aws_subnet.subnet2-AZ2.cidr_block
+}
+
+
 ```
 
 **2.2: Create provider.tf**
@@ -58,120 +83,12 @@ provider "aws" {
 }
 ```
 
-**2.3: Create vpc.tf**
-
-```hcl
-resource "aws_vpc" "VPC" {
-  cidr_block           = var.cidr
-  instance_tenancy     = var.instance_tenancy
-  enable_dns_support   = var.dns_support
-  enable_dns_hostnames = var.dns_hostnames
-  tags                 = var.tag
-}
-```
-
-**2.4: Create vars.tf**
-
-```hcl
-variable "cidr" {
-  type        = string
-  description = "The CIDR block for the VPC"
-  default     = "10.0.0.0/16"
-}
-variable "instance_tenancy" {
-  type        = string
-  description = "A tenancy option for instances launched into the VPC"
-  default     = "default"
-}
-variable "tag" {
-  type        = map(string)
-  description = "A map of tags to assign to the resource"
-  default = {
-    "Name" = "VPC"
-  }
-}
-variable "dns_support" {
-  type        = bool
-  description = "A boolean flag to enable/disable DNS support in the VPC"
-  default     = true
-}
-variable "dns_hostnames" {
-  type        = bool
-  description = "A boolean flag to enable/disable DNS hostnames in the VPC"
-  default     = false
-}
-```
-
-**2.5: Execute terrform code**
-
-```bash
-terraform init #This command performs initialization steps to prepare the current working directory for use with Terraform. 
-```
-
-<div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.1.png" width="750"></kbd>
-</div>
-
-```bash
-terraform fmt #(Optional)The terraform fmt command is used to rewrite Terraform configuration files to a canonical format and style.
-```
-
-<div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.2.png" width="750"></kbd>
-</div>
-
-```bash
-terraform validate #(Optional)Validate command validates the configuration files in a directory, referring only to the configuration and not accessing any remote services.
-```
-
-<div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.3.png" width="750"></kbd>
-</div>
-
-
-```bash
-terraform plan #Plan command creates an execution plan
-```
-
-<div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.4.png" width="750"></kbd>
-</div>
-
-```bash
-terraform apply #Apply command is used to execute terraform code
-```
-
-<div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.5.png" width="750"></kbd>
-</div>
-
-## Step 3 : Create internet gateway(IGW)
-
-[ Note: As we have already created provider.tf, output.tf and vars.tf, we will just use them from now on ]
-
-**3.1: Create IGW.tf**
-
-```hcl
-resource "aws_internet_gateway" "igw" {
-  vpc_id = aws_vpc.VPC.id
-}
-```
-
-**3.2: Execute terrform code**
-
-```bash
-terraform plan
-terraform apply
-```
-
-## Step 4: Create 2 subnets and 2 private subnets distributed in different availability zone.
-
-**4.1: Create subnet.tf**
+**2.3: Create subnet.tf**
 
 ```hcl
 #Private subnet in AZ1
 resource "aws_subnet" "subnet1" {
-  vpc_id                  = aws_vpc.VPC.id
+  vpc_id                  = var.vpc_id
   cidr_block              = var.subnet1_cidr
   availability_zone       = var.az_zone1
   map_public_ip_on_launch = var.map_public_ip_on_launch
@@ -180,7 +97,7 @@ resource "aws_subnet" "subnet1" {
 
 #Public subnet in AZ1
 resource "aws_subnet" "subnet2" {
-  vpc_id                  = aws_vpc.VPC.id
+  vpc_id                  = var.vpc_id
   cidr_block              = var.subnet2_cidr
   availability_zone       = var.az_zone1
   map_public_ip_on_launch = var.map_ip_on_launch
@@ -189,7 +106,7 @@ resource "aws_subnet" "subnet2" {
 
 #Private subnet in AZ2
 resource "aws_subnet" "subnet1-AZ2" {
-  vpc_id                  = aws_vpc.VPC.id
+  vpc_id                  = var.vpc_id
   cidr_block              = var.subnet1_cidr-AZ2
   availability_zone       = var.az_zone2
   map_public_ip_on_launch = var.map_public_ip_on_launch
@@ -198,7 +115,7 @@ resource "aws_subnet" "subnet1-AZ2" {
 
 #Public subnet in AZ2
 resource "aws_subnet" "subnet2-AZ2" {
-  vpc_id                  = aws_vpc.VPC.id
+  vpc_id                  = var.vpc_id
   cidr_block              = var.subnet2_cidr-AZ2
   availability_zone       = var.az_zone2
   map_public_ip_on_launch = var.map_ip_on_launch
@@ -206,9 +123,19 @@ resource "aws_subnet" "subnet2-AZ2" {
 }
 ```
 
-**4.2: Append following variables in var.tf**
+**2.4: Append following variables in var.tf**
 
 ```hcl
+variable "vpc_id" {
+  type = string
+  description = "VPC id"
+  default = "vpc-0425bfa17c766591a"
+}
+variable "igw_id" {
+  type = string
+  description = "IGW id"
+  default = "igw-0b554584b668048dc"
+}
 variable "subnet1_cidr" {
   type        = string
   description = "The CIDR block for the subnet"
@@ -258,20 +185,58 @@ variable "subnet_tag" {
 }
 ```
 
-**4.3: Execute terrform code**
+**2.5: Execute terrform code**
 
 ```bash
-terraform plan
-terraform apply
+terraform init #This command performs initialization steps to prepare the current working directory for use with Terraform. 
 ```
 
-## Step 5 : Create public route table
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.1.png" width="750"></kbd>
+</div>
 
-**5.1: Create routeTablePublic.tf**
+```bash
+terraform fmt #(Optional)The terraform fmt command is used to rewrite Terraform configuration files to a canonical format and style.
+```
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.2.png" width="750"></kbd>
+</div>
+
+```bash
+terraform validate #(Optional)Validate command validates the configuration files in a directory, referring only to the configuration and not accessing any remote services.
+```
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.3.png" width="750"></kbd>
+</div>
+
+
+```bash
+terraform plan #Plan command creates an execution plan
+```
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.4.png" width="750"></kbd>
+</div>
+
+```bash
+terraform apply #Apply command is used to execute terraform code
+```
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.5.png" width="750"></kbd>
+</div>
+
+## Step 3 : Create public route table
+
+[ Note: As we have already created provider.tf, output.tf and vars.tf, we will just use them from now on ]
+
+**3.1: Create routeTablePublic.tf**
 
 ```hcl
 resource "aws_route_table" "route_table" {
-  vpc_id = aws_vpc.VPC.id
+  vpc_id = var.vpc_id
   tags   = var.tags
 }
 
@@ -288,11 +253,11 @@ resource "aws_route_table_association" "rt-Association" {
 resource "aws_route" "routing-igw" {
   route_table_id         = aws_route_table.route_table.id
   destination_cidr_block = "0.0.0.0/0"
-  gateway_id             = aws_internet_gateway.igw.id
+  gateway_id             = var.igw_id
 }
 ```
 
-**5.2: Append following variable in var.tf**
+**3.2: Append following variable in var.tf**
 
 ```hcl
 variable "tags" {
@@ -304,16 +269,16 @@ variable "tags" {
 }
 ```
 
-**5.3: Execute terrform code**
+**3.3: Execute terrform code**
 
 ```bash
 terraform plan
 terraform apply
 ```
 
-## Step 6 : Create NAT gateway
+## Step 4 : Create NAT gateway
 
-**6.1: Create nat.tf**
+**4.1: Create nat.tf**
 
 ```hcl
 resource "aws_eip" "eip" {
@@ -326,20 +291,20 @@ resource "aws_nat_gateway" "ngw" {
 }
 ```
 
-**6.2: Execute terrform code**
+**4.2: Execute terrform code**
 
 ```bash
 terraform plan
 terraform apply
 ```
 
-## Step 7 : Create private route table
+## Step 5 : Create private route table
 
-**7.1: Create routeTablePrivate.tf**
+**5.1: Create routeTablePrivate.tf**
 
 ```hcl
 resource "aws_route_table" "route_table-pvt" {
-  vpc_id = aws_vpc.VPC.id
+  vpc_id = var.vpc_id
   tags   = var.tag-private
 }
 
@@ -360,7 +325,7 @@ resource "aws_route" "route" {
 }
 ```
 
-**7.2: Append following variable in var.tf**
+**5.2: Append following variable in var.tf**
 
 ```hcl
 variable "tag-private" {
@@ -372,21 +337,21 @@ variable "tag-private" {
 }
 ```
 
-**7.3: Execute terrform code**
+**5.3: Execute terrform code**
 
 ```bash
 terraform plan
 terraform apply
 ```
 
-## Step 8 : Create security groups
+## Step 6 : Create security groups
 
-**8.1: Create security-group.tf**
+**6.1: Create security-group.tf**
 
 ```hcl
 resource "aws_security_group" "alb1-sg" {
   name   = "alb1-sg"
-  vpc_id = aws_vpc.VPC.id
+  vpc_id = var.vpc_id
 
   ingress {
     description = "Opening port 80 for a single ip"
@@ -410,13 +375,13 @@ resource "aws_security_group" "alb1-sg" {
 
 resource "aws_security_group" "asg1-sg" {
   name   = "asg1-sg"
-  vpc_id = aws_vpc.VPC.id
+  vpc_id = var.vpc_id
 
   ingress {
-    description = "Opening port 80 for a single ip"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
+    description     = "Opening port 80 for a single ip"
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
     security_groups = [aws_security_group.alb1-sg.id]
   }
 
@@ -435,13 +400,13 @@ resource "aws_security_group" "asg1-sg" {
 
 resource "aws_security_group" "alb2-sg" {
   name   = "alb2-sg"
-  vpc_id = aws_vpc.VPC.id
+  vpc_id = var.vpc_id
 
   ingress {
-    description = "Opening port 80 for a single ip"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
+    description     = "Opening port 80 for a single ip"
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
     security_groups = [aws_security_group.asg1-sg.id]
   }
 
@@ -460,13 +425,13 @@ resource "aws_security_group" "alb2-sg" {
 
 resource "aws_security_group" "asg2-sg" {
   name   = "asg2-sg"
-  vpc_id = aws_vpc.VPC.id
+  vpc_id = var.vpc_id
 
   ingress {
-    description = "Opening port 80 for a single ip"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
+    description     = "Opening port 80 for a single ip"
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
     security_groups = [aws_security_group.alb2-sg.id]
   }
 
@@ -483,7 +448,7 @@ resource "aws_security_group" "asg2-sg" {
 }
 ```
 
-**8.2: Append following variable in var.tf**
+**6.2: Append following variable in var.tf**
 
 ```hcl
 variable "whitelisted-ip" {
@@ -493,16 +458,16 @@ variable "whitelisted-ip" {
 }
 ```
 
-**8.3: Execute terrform code**
+**6.3: Execute terrform code**
 
 ```bash
 terraform plan
 terraform apply
 ```
 
-## Step 9: Create public application load balancer
+## Step 7: Create public application load balancer
 
-**9.1 Create albExternal.tf**
+**7.1 Create albExternal.tf**
 
 ```hcl
 resource "aws_lb" "ALB" {
@@ -513,14 +478,14 @@ resource "aws_lb" "ALB" {
   subnets            = [aws_subnet.subnet2.id, aws_subnet.subnet2-AZ2.id]
 
   enable_deletion_protection = false
-    
+
   tags = {
     Environment = "External"
   }
 }
 ```
 
-**9.2: Append following variables in var.tf**
+**7.2: Append following variables in var.tf**
 
 ```hcl
 variable "ALB" {
@@ -536,16 +501,16 @@ variable "external" {
 
 ```
 
-**9.3: Execute terrform code**
+**7.3: Execute terrform code**
 
 ```bash
 terraform plan
 terraform apply
 ```
 
-## Step 10: Create private application load balancer
+## Step 8: Create private application load balancer
 
-**10.1: Create albInternal.tf**
+**8.1: Create albInternal.tf**
 
 ```hcl
 resource "aws_lb" "alb" {
@@ -563,7 +528,7 @@ resource "aws_lb" "alb" {
 }
 ```
 
-**10.2: Append following variables in var.tf**
+**8.2: Append following variables in var.tf**
 
 ```hcl
 variable "alb" {
@@ -578,24 +543,24 @@ variable "internal" {
 }
 ```
 
-**10.3: Execute terrform code**
+**8.3: Execute terrform code**
 
 ```bash
 terraform plan
 terraform apply
 ```
 
-## Step 11: Create frontend launch template
+## Step 9: Create frontend launch template
 
-**11.1 create launchtemplate-FrontEnd.tf**
+**9.1 create launchtemplate-FrontEnd.tf**
 
 ```hcl
 resource "aws_launch_template" "default_launch_template" {
   name = var.launch-template
 
-  image_id      = var.image_id
-  instance_type = var.instance_type
-  key_name      = var.key_name
+  image_id               = var.image_id
+  instance_type          = var.instance_type
+  key_name               = var.key_name
   vpc_security_group_ids = [aws_security_group.asg1-sg.id]
   tags = {
     Name = "EC2_instance_FrontEnd"
@@ -603,7 +568,7 @@ resource "aws_launch_template" "default_launch_template" {
 }
 ```
 
-**11.2: Append following variables in var.tf**
+**9.2: Append following variables in var.tf**
 
 ```hcl
 variable "launch-template" {
@@ -628,31 +593,32 @@ variable "key_name" {
 }
 ```
 
-**11.3: Execute terrform code**
+**9.3: Execute terrform code**
 
 ```bash
 terraform plan
 terraform apply
 ```
 
-## Step 12 : Create salary launch template
+## Step 10 : Create salary launch template
 
-**12.1: Create launchTemplateSalary.tf**
+**10.1: Create launchTemplateSalary.tf**
 
 ```hcl
 resource "aws_launch_template" "salary_launch_template" {
-  name = var.salary-launch-template
-  image_id      = var.image_id_salary
-  instance_type = var.instance_type_salary
-  key_name      = var.key_name_Salary
-    vpc_security_group_ids = [aws_security_group.asg2-sg.id]
+  name                   = var.salary-launch-template
+  image_id               = var.image_id_salary
+  instance_type          = var.instance_type_salary
+  key_name               = var.key_name_Salary
+  vpc_security_group_ids = [aws_security_group.asg2-sg.id]
   tags = {
     Name = "EC2_instance_Salary"
   }
 }
+
 ```
 
-**12.2: Append following variables in var.tf**
+**10.2: Append following variables in var.tf**
 
 ```hcl
 variable "salary-launch-template" {
@@ -677,31 +643,31 @@ variable "image_id_salary" {
 }
 ```
 
-**12.3: Execute terrform code**
+**10.3: Execute terrform code**
 
 ```bash
 terraform plan
 terraform apply
 ```
 
-## Step 13 : Create target group to be associated to pulic and private load balancer.
+## Step 11 : Create target group to be associated to pulic and private load balancer.
 
-**13.1: Create alb-targetgroup.tf**
+**11.1: Create alb-targetgroup.tf**
 
 ```hcl
 resource "aws_lb_target_group" "alb-targetGroup" {
-  vpc_id               = aws_vpc.VPC.id
-  port                 = 80
-  protocol_version     = "HTTP1"
-  protocol             = "HTTP"
-  target_type          = "instance"
+  vpc_id           = var.vpc_id
+  port             = 80
+  protocol_version = "HTTP1"
+  protocol         = "HTTP"
+  target_type      = "instance"
   health_check {
     unhealthy_threshold = 2
     healthy_threshold   = 2
     timeout             = 3
-    interval = 30
-    path = "/"
-    protocol = "HTTP"
+    interval            = 30
+    path                = "/"
+    protocol            = "HTTP"
   }
   tags = {
     Name = "tf_target_group"
@@ -719,18 +685,18 @@ resource "aws_lb_listener" "listener" {
 }
 
 resource "aws_lb_target_group" "alb-targetGroup-internal" {
-  vpc_id               = aws_vpc.VPC.id
-  port                 = 80
-  protocol_version     = "HTTP1"
-  protocol             = "HTTP"
-  target_type          = "instance"
+  vpc_id           = var.vpc_id
+  port             = 80
+  protocol_version = "HTTP1"
+  protocol         = "HTTP"
+  target_type      = "instance"
   health_check {
     unhealthy_threshold = 2
     healthy_threshold   = 2
     timeout             = 3
-    interval = 30
-    path = "/"
-    protocol = "HTTP"
+    interval            = 30
+    path                = "/"
+    protocol            = "HTTP"
   }
   tags = {
     Name = "tf_target_group-internal"
@@ -748,50 +714,50 @@ resource "aws_lb_listener" "listener-internal" {
 }
 ```
 
-**13.2: Execute terrform code**
+**11.2: Execute terrform code**
 
 ```bash
 terraform plan
 terraform apply
 ```
 
-## Step 14: Create frontend auto scaling group
+## Step 12: Create frontend auto scaling group
 
-**14.1: Create ASG-Frontend.tf**
+**12.1: Create ASG-Frontend.tf**
 
 ```hcl
 resource "aws_autoscaling_group" "FrontEnd-ASG" {
   name                      = "terraform-test-frontend"
   max_size                  = 2
   min_size                  = 1
-  health_check_grace_period = 60
+  health_check_grace_period = 60 # default 5 mins
   health_check_type         = "ELB"
   desired_capacity          = 1
   force_delete              = true
-    launch_template {
+  launch_template {
     id      = aws_launch_template.default_launch_template.id
     version = "$Latest"
   }
-  vpc_zone_identifier       = [aws_subnet.subnet1.id, aws_subnet.subnet1-AZ2.id]
+  vpc_zone_identifier = [aws_subnet.subnet1.id, aws_subnet.subnet1-AZ2.id]
 
-  capacity_rebalance = false
-  default_cooldown   = 120
-  target_group_arns = [aws_lb_target_group.alb-targetGroup.arn]
+  capacity_rebalance        = false
+  default_cooldown          = 120
+  target_group_arns         = [aws_lb_target_group.alb-targetGroup.arn]
   termination_policies      = ["default"]
   wait_for_capacity_timeout = 0
 }
 ```
 
-**14.2: Execute terrform code**
+**12.2: Execute terrform code**
 
 ```bash
 terraform plan
 terraform apply
 ```
 
-## Step 15: Create salary auto scaling group
+## Step 13: Create salary auto scaling group
 
-**15.1 Create ASG-Salary.tf**
+**13.1 Create ASG-Salary.tf**
 
 ```hcl
 resource "aws_autoscaling_group" "Backend-ASG-LaunchTem" {
@@ -802,40 +768,40 @@ resource "aws_autoscaling_group" "Backend-ASG-LaunchTem" {
   health_check_type         = "ELB"
   desired_capacity          = 1
   force_delete              = true
-    launch_template {
+  launch_template {
     id      = aws_launch_template.salary_launch_template.id
     version = "$Latest"
   }
-  vpc_zone_identifier       = [aws_subnet.subnet1.id, aws_subnet.subnet1-AZ2.id]
-  capacity_rebalance = false
-  default_cooldown   = 120
-  target_group_arns = [aws_lb_target_group.alb-targetGroup-internal.arn]
+  vpc_zone_identifier = [aws_subnet.subnet1.id, aws_subnet.subnet1-AZ2.id]
+  capacity_rebalance        = false
+  default_cooldown          = 120
+  target_group_arns         = [aws_lb_target_group.alb-targetGroup-internal.arn]
   termination_policies      = ["default"]
   wait_for_capacity_timeout = 0
 }
 ```
 
-**15.2: Execute terrform code**
+**13.2: Execute terrform code**
 
 ```bash
 terraform plan
 terraform apply
 ```
 
-## Step 16 : Create bastion security group
+## Step 14 : Create bastion security group
 
-**16.1: Create bastion-security-group.tf**
+**14.1: Create bastion-security-group.tf**
 
 ```hcl
 resource "aws_security_group" "bastion_sg" {
   name   = var.bastion_sg
-  vpc_id = aws_vpc.VPC.id
+  vpc_id = var.vpc_id
   ingress {
     description = "Opening port 22 for bastion host"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = ["0.0.0.0/0"] #Allowed for all IP ranges
   }
   egress {
     from_port   = 0
@@ -849,7 +815,7 @@ resource "aws_security_group" "bastion_sg" {
 }
 ```
 
-**16.2: Append following variable in var.tf**
+**14.2: Append following variable in var.tf**
 
 ```hcl
 variable "bastion_sg" {
@@ -859,16 +825,16 @@ variable "bastion_sg" {
 }
 ```
 
-**16.3: Execute terrform code**
+**14.3: Execute terrform code**
 
 ```bash
 terraform plan
 terraform apply
 ```
 
-## Step 17 : Create bastion host
+## Step 15 : Create bastion host
 
-**17.1 Create bastionHost.tf**
+**15.1 Create bastionHost.tf**
 
 ```hcl
 resource "aws_instance" "bastion" {
@@ -884,7 +850,7 @@ resource "aws_instance" "bastion" {
 }
 ```
 
-**17.2: Append following variable in var.tf**
+**15.2: Append following variable in var.tf**
 
 ```hcl
 variable "ami" {
@@ -899,7 +865,7 @@ variable "associate_public_ip" {
 }
 ```
 
-**17.3: Execute terrform code**
+**15.3: Execute terrform code**
 
 ```bash
 terraform plan
@@ -931,9 +897,9 @@ terraform apply
 </div>
 
 
-## Step 18 : Clean up(Optional)
+## Step 16 : Clean up(Optional)
 
-18.1: Clean up can be perform with the folowing command
+16.1: Clean up can be perform with the folowing command
 
 ```bash
 terraform destroy
