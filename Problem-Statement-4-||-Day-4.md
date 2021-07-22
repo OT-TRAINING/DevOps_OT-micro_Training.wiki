@@ -12,6 +12,9 @@ In this lab we will try to explore the concept infrastructure-as-code using Terr
 * Terraform Resources
 
 > * For the reference of [Terraform.](https://www.terraform.io/docs/language/resources/index.html)
+
+**Pre-requisite: AMIs for frontend and salary**
+
 ### The AMI for OT-microservices are already in place
 
 ## Must Do :
