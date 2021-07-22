@@ -123,11 +123,44 @@ variable "dns_hostnames" {
 
 ```bash
 terraform init #This command performs initialization steps to prepare the current working directory for use with Terraform. 
+```
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.1.png" width="750"></kbd>
+</div>
+
+```bash
 terraform fmt #(Optional)The terraform fmt command is used to rewrite Terraform configuration files to a canonical format and style.
+```
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.2.png" width="750"></kbd>
+</div>
+
+```bash
 terraform validate #(Optional)Validate command validates the configuration files in a directory, referring only to the configuration and not accessing any remote services.
+```
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.3.png" width="750"></kbd>
+</div>
+
+
+```bash
 terraform plan #Plan command creates an execution plan
+```
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.4.png" width="750"></kbd>
+</div>
+
+```bash
 terraform apply #Apply command is used to execute terraform code
 ```
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.5.png" width="750"></kbd>
+</div>
 
 ## Step 3 : Create internet gateway(IGW)
 
@@ -904,3 +937,15 @@ terraform init
 terraform plan
 terraform apply
 ```
+
+## Step 18 : Clean up(Optional)
+
+18.1: Clean up can be perform with the folowing command
+
+```bash
+terraform destroy
+```
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step18.1.png" width="750"></kbd>
+</div>
