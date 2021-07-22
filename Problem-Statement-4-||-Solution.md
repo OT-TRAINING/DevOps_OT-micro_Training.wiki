@@ -27,6 +27,8 @@ user@opstree:~/opstree/terraform$ tree
 
 ```
 
+[Terraform documentation for AWS provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
+
 ## Step 1 : Create a terraform directory
 
 ```bash
@@ -370,7 +372,7 @@ resource "aws_route_table_association" "rt-association-pvt" {
 }
 
 resource "aws_route_table_association" "rt-Association-pvt1" {
-  route_table_id = aws_route_table.route_table.id
+  route_table_id = aws_route_table.route_table-pvt.id
   subnet_id      = aws_subnet.subnet1-AZ2.id
 }
 
@@ -937,6 +939,31 @@ terraform init
 terraform plan
 terraform apply
 ```
+
+### You can also look at the AWS console for the confirmation of resources on AWS
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4validate1.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4validate2.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4validate3.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4validate4.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4validate5.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4validate6.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4validate7.png" width="750"></kbd>
+</div>
+
 
 ## Step 18 : Clean up(Optional)
 
