@@ -3,7 +3,7 @@
 **Directory Structure:**
 
 <div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/directory-structure-module.png" width="250"></kbd>
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/directory-structure-module.png" width="450"></kbd>
 </div>
 </br>
 
