@@ -1278,7 +1278,25 @@ terraform apply
 ### You can validate the creation of resources by visiting the AWS console
 
 <div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day5validate1.png" width="750"></kbd>
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day5valid1.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day5valid2.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day5valid3.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day5valid4.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day5valid5.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day5valid6.png" width="750"></kbd>
+</div>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day5valid7.png" width="750"></kbd>
 </div>
 
 10.6: Cleanup resources created by terraform code
