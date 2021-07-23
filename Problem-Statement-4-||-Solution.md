@@ -26,64 +26,7 @@ cd terraform
 
 ## Step 2: Create 2 subnets and 2 private subnets distributed in different availability zone.
 
-**2.1: Create output.tf**
-
-```hcl
-output "subnet1_id" {
-  value = aws_subnet.subnet1.id
-}
-
-output "subnet1_cidr" {
-  value = aws_subnet.subnet1.cidr_block
-}
-
-output "subnet2_id" {
-  value = aws_subnet.subnet2.id
-}
-
-output "subnet2_cidr" {
-  value = aws_subnet.subnet2.cidr_block
-}
-
-output "subnet1_AZ2_id" {
-  value = aws_subnet.subnet1-AZ2.id
-}
-
-output "subnet1_AZ2_cidr" {
-  value = aws_subnet.subnet1-AZ2.cidr_block
-}
-
-output "subnet2_AZ2_id" {
-  value = aws_subnet.subnet2-AZ2.id
-}
-
-output "subnet2_AZ2_cidr" {
-  value = aws_subnet.subnet2-AZ2.cidr_block
-}
-
-
-```
-
-**2.2: Create provider.tf**
-
-```hcl
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "3.50.0"
-    }
-  }
-}
-
-provider "aws" {
-  region     = "us-west-1"
-  access_key = "*******************"
-  secret_key = "*******************"
-}
-```
-
-**2.3: Create subnet.tf**
+**2.1: Create subnet.tf**
 
 ```hcl
 #Private subnet in AZ1
@@ -120,6 +63,61 @@ resource "aws_subnet" "subnet2-AZ2" {
   availability_zone       = var.az_zone2
   map_public_ip_on_launch = var.map_ip_on_launch
   tags                    = var.subnet_tag
+}
+```
+
+**2.2: Create provider.tf**
+
+```hcl
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "3.50.0"
+    }
+  }
+}
+
+provider "aws" {
+  region     = "us-west-1"
+  access_key = "*******************"
+  secret_key = "*******************"
+}
+```
+
+**2.3: Create output.tf**
+
+```hcl
+output "subnet1_id" {
+  value = aws_subnet.subnet1.id
+}
+
+output "subnet1_cidr" {
+  value = aws_subnet.subnet1.cidr_block
+}
+
+output "subnet2_id" {
+  value = aws_subnet.subnet2.id
+}
+
+output "subnet2_cidr" {
+  value = aws_subnet.subnet2.cidr_block
+}
+
+output "subnet1_AZ2_id" {
+  value = aws_subnet.subnet1-AZ2.id
+}
+
+output "subnet1_AZ2_cidr" {
+  value = aws_subnet.subnet1-AZ2.cidr_block
+}
+
+output "subnet2_AZ2_id" {
+  value = aws_subnet.subnet2-AZ2.id
+}
+
+output "subnet2_AZ2_cidr" {
+  value = aws_subnet.subnet2-AZ2.cidr_block
 }
 ```
 
