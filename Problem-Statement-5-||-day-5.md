@@ -23,7 +23,7 @@ In this lab we will try to explore the concept of Terraform modules. We would be
 
 - Orchestrate your Terrafome code using jenkins in such a way that your delta changes in infrastructure should get approval before execution.  
 
-## Must Do :
+## Good to Do :
 
 - Now create modules for your previously created resources and then call the created modules in main codebase according to the given diagram.
 
