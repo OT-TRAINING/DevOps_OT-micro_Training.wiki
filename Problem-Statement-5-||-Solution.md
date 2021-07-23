@@ -1252,7 +1252,7 @@ terraform validate #Optional
 ```
 
 <div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day5terraform3.png" width="750"></kbd>
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day4step2.3.png" width="750"></kbd>
 </div>
 
 10.4: Get execution plan
@@ -1262,7 +1262,7 @@ terraform plan
 ```
 
 <div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day5terraform4.png" width="750"></kbd>
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day5terraform3.png" width="750"></kbd>
 </div>
 
 10.5: Execute terraform code
@@ -1272,7 +1272,7 @@ terraform apply
 ```
 
 <div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day5terraform5.png" width="750"></kbd>
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day5terraform4.png" width="750"></kbd>
 </div>
 
 ### You can validate the creation of resources by visiting the AWS console
