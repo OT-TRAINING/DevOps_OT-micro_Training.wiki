@@ -17,6 +17,8 @@ In this lab we will try to explore
 > * For the reference of [Cloudwatch.](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
 > * For the reference of [AWS X-Ray.](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html)
 
+Application - https://github.com/aws-samples/aws-xray-sdk-node-sample
+
 ## Must Do
 
 - Create EC2 Instance using Terraform for salary application.
