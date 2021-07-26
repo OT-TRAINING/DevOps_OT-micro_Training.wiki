@@ -8,80 +8,80 @@ As we have already made modules to setup network architecture and ec2 instance. 
 
 2.1: Go to AWS **Cloudwatch > Alarms > All alarms > Create alarm**
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.1" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.1.png" width="750"></kbd>
 </div>
 </br>
 
 2.2: Select metrics > AWS Namespaces > EC2 > Per-Instance Metrics
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.2" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.2.png" width="750"></kbd>
 </div>
 </br>
 
 2.3: Filter using instance id and select the metrics you want to monitor.
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.3" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.3.png" width="750"></kbd>
 </div>
 </br>
 
-2.4: Configure alarm
+2.4: Configure cloudwatch alarm
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.4.1" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.4.1.png" width="750"></kbd>
 </div>
 </br>
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.4.2" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.4.2.png" width="750"></kbd>
 </div>
 </br>
 
-2.5: Configure notification
+2.5: Configure SNS email notification
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.5.1" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.5.1.png" width="750"></kbd>
 </div>
 </br>
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.5.2" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.5.2.png" width="750"></kbd>
 </div>
 </br>
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.5.3" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.5.3.png" width="750"></kbd>
 </div>
 </br>
 
 2.6: Go to mail and subscribe to the SNS notification
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.6.1" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.6.1.png" width="750"></kbd>
 </div>
 </br>
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.6.2" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.6.2.png" width="750"></kbd>
 </div>
 </br>
 
-2.7: Validate
+2.7: Validate if the cloudwatch alarm sends an sns notification when alarm turns "in alarm" and when it turns "OK"
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.7.1" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.7.1.png" width="750"></kbd>
 </div>
 </br>
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.7.2" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.7.2.png" width="750"></kbd>
 </div>
 </br>
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.7.3" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step2.7.3.png" width="750"></kbd>
 </div>
 </br>
 
@@ -100,13 +100,13 @@ sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-c
 
 5.2: Validate metrics on cloudwatch, go to **Cloudwatch > Metrics > All metrics > CWAgent > "ImageId, InstanceId, InstanceType"**
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step5.2.1" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step5.2.1.png" width="750"></kbd>
 </div>
 </br>
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step5.2.2" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step5.2.2.png" width="750"></kbd>
 </div>
 </br>
 
@@ -124,7 +124,7 @@ sudo yum install -y awslogs
 6.2: Update /etc/awslogs/awslogs.conf, by adding following line under the "[general]" section.
 
 ```bash
-file = /var/log/message # Or any other path that you want to be monitored by cloudwatch
+file = /var/log/message # Or any other log file path that you want to be monitored by cloudwatch
 ```
 
 6.3: Start cloudwatch log agent service
@@ -136,17 +136,17 @@ sudo systemctl enable awslogsd.service
 
 6.4: Validate monitored logs on cloudwatch, go to **Cloudwatch > Log groups > /var/log/messages**
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step6.4.1" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step6.4.1.png" width="750"></kbd>
 </div>
 </br>
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step6.4.2" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step6.4.2.png" width="750"></kbd>
 </div>
 </br>
 
-<div align="left">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step6.4.3" width="250"></kbd>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day6step6.4.3.png" width="750"></kbd>
 </div>
 </br>
