@@ -4,6 +4,190 @@ As we have already made modules to setup network architecture and ec2 instance. 
 
 ## Step 1: Setup salary instance using terraform
 
+1.1: Create terraform directory
+
+```bash
+mkdir terraform
+cd terraform
+touch ec2-instance/main.tf ec2-instance/vars.tf main.tf provider.tf backend.tf vars.tf
+```
+
+1.2: Create main.tf
+
+```hcl
+module "aws-module-instance" {
+  source              = "./modules/ec2-instance"
+  ami                 = var.ami
+  instance_type       = var.instance_type
+  associate_public_ip = true
+  key_name            = var.key_name
+  ec2_sg              = var.ec2_sg
+  vpc-id              = var.vpc_id
+  instance_profile    = var.instance_profile
+  subnet2id           = var.subnet-id
+}
+```
+
+1.3: Create vars.tf
+
+```hcl
+variable "ami" {
+  type        = string
+  description = "ec2 AMI"
+  default     = "ami-0233c2d874b811deb"
+}
+variable "ec2_sg" {
+  type        = string
+  description = "Name of Security Group for ec2 host"
+  default     = "EC2_Security_Group"
+}
+variable "instance_type" {
+  type        = string
+  description = "Name of instance type for ec2 host"
+  default     = "t2.micro"
+}
+variable "key_name" {
+  type        = string
+  description = "Name of key name for ec2 host"
+  default     = "test"
+}
+variable "vpc_id" {
+  type        = string
+  description = "Name of vpc id for security group"
+  default     = "vpc-0425bfa17c766591a"
+}
+variable "instance_profile" {
+  type        = string
+  description = "Name of instance profile for ec2 host"
+  default     = "OT-cloudwatch-xray-custom-policy"
+}
+variable "subnet_id" {
+  type        = string
+  description = "Name of subnet id for security group"
+  default     = "subnet-0d9761020990e683e"
+}
+```
+
+1.4: Create provider.tf
+
+```hcl
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "3.50.0"
+    }
+  }
+}
+
+provider "aws" {
+  region  = "us-east-2"
+  profile = "default"
+}
+```
+
+1.5: Create backend.tf
+
+```hcl
+terraform {
+  backend "s3" {
+    bucket       = "glcloud-terraform-state-bucket"
+    key          = "modules/terraform.tfstate"
+    region       = "us-east-1"
+  }
+}
+
+```
+
+1.6: Create ec2-instance/main.tf
+
+```hcl
+resource "aws_instance" "instance" {
+  ami                         = var.ami
+  instance_type               = var.instance_type
+  associate_public_ip_address = var.associate_public_ip
+  subnet_id                   = var.subnet2id
+  iam_instance_profile        = var.instance_profile
+  key_name                    = var.key_name
+  vpc_security_group_ids      = [aws_security_group.ec2_sg.id]
+  tags = {
+    Name = "ec2_Host"
+  }
+}
+
+#security group
+resource "aws_security_group" "ec2_sg" {
+  name   = var.ec2_sg
+  vpc_id = var.vpc-id
+  ingress {
+    description = "Opening port 22 for host"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"] #Allowed for all IP ranges
+  }
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  tags = {
+    Name = "ec2_sg"
+  }
+}
+```
+
+1.7: Create ec2-instance/vars.tf
+
+```hcl
+variable "ami" {
+  type        = string
+  description = "EC2 AMI"
+  default     = "ami-0d382e80be7ffdae5"
+}
+variable "instance_type" {
+  type        = string
+  description = "type of instance"
+  default     = "t2.micro"
+}
+variable "associate_public_ip" {
+  type        = bool
+  description = "Specifies whether to associate public IP or not"
+  default     = true
+}
+variable "key_name" {
+  type        = string
+  description = "key name"
+  default     = "test"
+}
+variable "ec2_sg" {
+  type        = string
+  description = "Name of Security Group for EC2 host"
+  default     = "EC2_Security_Group"
+}
+variable "vpc-id" {
+  type    = string
+  default = null
+}
+variable "subnet2id" {
+  type    = string
+  default = null
+}
+variable "instance_profile" {
+  type    = string
+  default = null
+}
+```
+
+1.8: Execute terraform code
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
 ## Step 2: Create a Cloudwatch alarm for CPU with threshold of >60%
 
 2.1: Go to AWS **Cloudwatch > Alarms > All alarms > Create alarm**
@@ -86,6 +270,70 @@ As we have already made modules to setup network architecture and ec2 instance. 
 </br>
 
 ## Step 3: Setup another instance using terraform
+
+3.1: Now as we have already creadted a module we will use the same in order to create new instance. Append the following in main.tf
+
+```hcl
+module "aws-module-instance-2" {
+  source              = "./modules/ec2-instance"
+  ami                 = var.ami
+  instance_type       = var.instance_type
+  associate_public_ip = true
+  key_name            = var.key_name
+  ec2_sg              = var.ec2_sg
+  vpc-id              = var.vpc_id
+  instance_profile    = var.instance_profile
+  subnet2id           = var.subnet-id
+}
+```
+
+3.2: Append the following in vars.tf
+
+```hcl
+variable "ami" {
+  type        = string
+  description = "ec2 AMI"
+  default     = "ami-0233c2d874b811deb"
+}
+variable "ec2_sg" {
+  type        = string
+  description = "Name of Security Group for ec2 host"
+  default     = "EC2_Security_Group-2"
+}
+variable "instance_type" {
+  type        = string
+  description = "Name of instance type for ec2 host"
+  default     = "t2.micro"
+}
+variable "key_name" {
+  type        = string
+  description = "Name of key name for ec2 host"
+  default     = "test"
+}
+variable "vpc_id" {
+  type        = string
+  description = "Name of vpc id for security group"
+  default     = "vpc-0425bfa17c766591a"
+}
+variable "instance_profile" {
+  type        = string
+  description = "Name of instance profile for ec2 host"
+  default     = "OT-cloudwatch-xray-custom-policy"
+}
+variable "subnet_id" {
+  type        = string
+  description = "Name of subnet id for security group"
+  default     = "subnet-0d9761020990e683e"
+}
+```
+
+3.3: Execute terraform code
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
 
 ## Step 4: Setup X-Ray integrated application
 
