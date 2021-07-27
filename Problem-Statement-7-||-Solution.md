@@ -8,22 +8,18 @@
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day7step1.1.png" width="750"></kbd>
 </div>
 </br>
-<div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day7step1.2.png" width="750"></kbd>
-</div>
-</br>
 
 1.2: Create role for config service
 
 <div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day7step1.3.png" width="750"></kbd>
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day7step1.2.png" width="750"></kbd>
 </div>
 </br>
 
 1.3: Go to AWS config service role and attach policies
 
 <div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day7step1.4.png" width="750"></kbd>
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day7step1.3.1.png" width="750"></kbd>
 </div>
 </br>
 
@@ -87,10 +83,6 @@
 
 2.1: Go to **AWS config service > Get started**
 
-<div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day7step2.1.png" width="750"></kbd>
-</div>
-</br>
 
 2.2: Configure AWS config
 
@@ -341,7 +333,7 @@ def lambda_handler(event, context):
 </div>
 </br>
 
-6.2: Go to AWS Config and check the dashboard or go to the particular rule to check the compliance status of resource.
+6.3: Go to AWS Config and check the dashboard or go to the particular rule to check the compliance status of resource.
 
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day7step6.2.png" width="750"></kbd>
