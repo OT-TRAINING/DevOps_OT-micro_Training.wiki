@@ -6,8 +6,9 @@ Problem Statement 7 || day 7
 
 ## Must Do :
 
-- Enable AWS Config to monitor Amazon S3 bucket ACLs and policies for compliance violations.
-- Create an IAM Role and Policy that grants a Lambda function permissions to read S3 bucket policies and send alerts through SNS.
-- Create and configure a CloudWatch Events rule that triggers the Lambda function when AWS Config detects an S3 bucket ACL or policy violation.
-- Create a Lambda function that uses the IAM role to review S3 bucket ACLs and policies, correct the ACLs, and notify your team of out-of-compliance policies.
-- Verify the monitoring solution.
+- Create  Amazon S3 bucket ACLs and policies. 
+- Enable AWS Config to monitor for compliance violations of S3.
+- Send a notification event though SNS  for any violations.
+- Create an IAM Role that grants a Lambda function permissions to read/update S3 bucket policies.
+- Create a Lambda function that corrects the ACLs and policies and send the notification.
+- The remedial Lambda function should be triggered  via AWS Config 
