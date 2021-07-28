@@ -1,4 +1,8 @@
-In this Lab we will be working on creating Dockerfiles and Docker-Compose file and we will also learn about Docker Networking.
+In this Lab, we will be working on creating Dockerfiles and Docker-Compose file and we will also learn about Docker Networking.
+
+> * For the reference of [Dockerfile.](https://docs.docker.com/engine/reference/builder/)
+> * For the reference of [Docker-Compose.](https://docs.docker.com/compose/)
+> * For the reference of [Docker Networking.](https://docs.docker.com/network/)
 
 Must-Do:
    - Create a Dockerfile for salary application, so that it can run in container mode.
