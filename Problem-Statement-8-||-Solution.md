@@ -1,4 +1,4 @@
-# Solution || Day 7
+# Solution || Day 8
 
 ## Task 1: Setup V1 and V2 ami images using packer
 
