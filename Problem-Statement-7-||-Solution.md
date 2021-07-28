@@ -336,11 +336,11 @@ def lambda_handler(event, context):
 6.3: Go to AWS Config and check the dashboard or go to the particular rule to check the compliance status of resource.
 
 <div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day7step6.2.png" width="750"></kbd>
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day7step6.3.1.png" width="750"></kbd>
 </div>
 </br>
 
 <div align="center">
-  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day7step6.2.png" width="750"></kbd>
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day7step6.3.2.png" width="750"></kbd>
 </div>
 </br>
