@@ -9,6 +9,18 @@
 ## Must Do
 
 - Setup V1 and V2 ami images using packer
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.png" width="750"></kbd>
+</div>
+</br>
+
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step4.png" width="750"></kbd>
+</div>
+</br>
+
 - Performing deployment using Recreate strategy
 
 <div align="center">
