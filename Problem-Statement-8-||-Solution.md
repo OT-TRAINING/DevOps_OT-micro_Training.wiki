@@ -151,9 +151,23 @@ git commit -m "Add VM1 ami creation packer code"
 git push origin master
 ```
 
-1.9: Create a jenkins job
+1.1.9: Create and configure jenkins job
 
-1.10: Configure jenkins job and execute
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step1.1.9.1.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step1.1.9.2.png" width="750"></kbd>
+</div>
+</br>
+
+1.1.10: Execute jenkins job
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.png" width="750"></kbd>
+</div>
+</br>
 
 ### Step 2: Create V2 ami on AWS
 
@@ -298,9 +312,23 @@ git commit -m "Add VM2 ami creation packer code"
 git push origin master
 ```
 
-1.2.8: Create a jenkins job
+1.2.8: Create and configure jenkins job
 
-1.2.9: Configure jenkins job and execute
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step1.2.8.1.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step1.2.8.2.png" width="750"></kbd>
+</div>
+</br>
+
+1.2.9: Execute jenkins job
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step4.png" width="750"></kbd>
+</div>
+</br>
 
 ## Task 2: Performing deployment using Recreate strategy
 
@@ -525,9 +553,63 @@ git commit -m "Add alb, asg and lt creation terraform code"
 git push origin master
 ```
 
-2.8: Create a jenkins job using RecreateDeployment.Jenkinsfile
+2.8: Create and configure jenkins job using RecreateDeployment.Jenkinsfile
 
-2.9: Configure jenkins job and execute
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.8.1.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.8.2.png" width="750"></kbd>
+</div>
+</br>
+
+2.9: Execute jenkins job and validate recreate deployment
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.1.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.2.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.3.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.4.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.5.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.6.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.7.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.8.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.9.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.10.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step1.png" width="750"></kbd>
+</div>
+</br>
 
 ## Task 3: Performing deployment using Rolling deployment
 
@@ -623,6 +705,56 @@ git commit -m "Add alb, asg and lt creation terraform code"
 git push origin master
 ```
 
-3.3: Create a jenkins job using RecreateDeployment.Jenkinsfile
+3.3: Create and configure jenkins job using RecreateDeployment.Jenkinsfile
 
-3.4: Configure jenkins job and execute
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.3.1.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.3.2.png" width="750"></kbd>
+</div>
+</br>
+
+3.4: Execute jenkins job and validate rolling deployment
+
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.1.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.2.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.3.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.4.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.5.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.6.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.7.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.8.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.9.png" width="750"></kbd>
+</div>
+</br>
+<div align="center">
+  <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.10.png" width="750"></kbd>
+</div>
+</br>
