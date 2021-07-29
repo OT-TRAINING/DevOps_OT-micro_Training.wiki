@@ -57,12 +57,20 @@ Step 3.1: Create a network called "ot-docker" using the command:
 ``` docker network create ot-docker ```
 
 Step 3.2: We now want to add our containers to the newly created network so that they can communicate with each other. We will use commands:
-``` docker run -itd --name spring -p 8080:8080 --network ot-docker spring ```
-``` docker run -itd --name mysql -p 3306:3306 --network ot-docker mysql ```
+```bash 
+docker run -itd --name spring -p 8080:8080 --network ot-docker spring 
+```
+```bash 
+docker run -itd --name mysql -p 3306:3306 --network ot-docker mysql 
+```
 
 Step 3.3: After the containers are running, to confirm their communication we can login to any one of the containers and ping the other using their name. For this we will use the command:
-``` docker exec -it spring bash ```
-``` ping mysql ```
+```bash
+docker exec -it spring bash 
+```
+```bash
+ping mysql 
+```
 
 Step 3.4: Now since they are communicating with each other in the same network we will now create a docker-compose file.
 
