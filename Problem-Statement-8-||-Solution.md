@@ -590,7 +590,7 @@ git push origin master
 </div>
 </br>
 
-- Bringing down V1 application servers
+- Bringing down V1 application servers, downtime will be experienced due to this stage
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.6.png" width="750"></kbd>
 </div>
@@ -600,7 +600,7 @@ git push origin master
 </div>
 </br>
 
-- Provisioning 2 V2 servers, version updated with downtime till V2 servers are provisioned
+- Provisioning 2 V2 servers, version will be updated with downtime, till V2 servers are provisioned
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.8.png" width="750"></kbd>
 </div>
