@@ -5,11 +5,12 @@ In this Lab, we will be working on creating Dockerfiles and Docker-Compose file 
 > * For the reference of [Docker Networking.](https://docs.docker.com/network/)
 
 ### Must-Do:
-   - Create a Dockerfile for salary application, so that it can run in container mode.
-   - Setup elasticsearch as a database container and define the database properties inside the salary application.
-   - Till now we are using everything in a default network, ideally, as a better practice, we should create a separate network for the same. Create a network called "ot-microservices" and deploy the application inside this network. Make sure these applications can communicate using the name of the container.
-   - Create a docker-compose file to set up elasticsearch as a database, salary application, and a network called "ot-microservices-compose". Try to scale up and down the complete stack using the docker-compose.
+   - Create a Dockerfile for the Spring3Hibernate application, so that it can run in container mode.
+   - Setup MySQL as a database container and define the database properties inside the Spring3Hibernate application.
+   - Till now we are using everything in a default network, ideally, as a better practice, we should create a separate network for the same. Create a network called "ot-docker" and deploy the application inside this network. Make sure these applications can communicate using the name of the container.
+   - Create a docker-compose file to set up MySQL as a database, Spring3Hibernate application, and a network called "ot-docker-compose".
 
 ### Good to Do:
    - Dockerize all applications inside the ot-microservices repository.
    - Create a compose file to set up all applications as containers and make sure the application flow is working fine.
+> * For the reference of [OT_Microservice.](https://github.com/opstree/spring3hibernate)
