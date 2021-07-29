@@ -566,6 +566,7 @@ git push origin master
 
 2.9: Execute jenkins job and validate recreate deployment
 
+- Execution started
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.1.png" width="750"></kbd>
 </div>
@@ -574,6 +575,8 @@ git push origin master
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.2.png" width="750"></kbd>
 </div>
 </br>
+
+- 2 instances running V1 have been provisioned
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.3.png" width="750"></kbd>
 </div>
@@ -586,6 +589,8 @@ git push origin master
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.5.png" width="750"></kbd>
 </div>
 </br>
+
+- Bringing down V1 application servers
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.6.png" width="750"></kbd>
 </div>
@@ -594,6 +599,8 @@ git push origin master
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.7.png" width="750"></kbd>
 </div>
 </br>
+
+- Provisioning 2 V2 servers, version updated with downtime till V2 servers are provisioned
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step2.9.8.png" width="750"></kbd>
 </div>
@@ -718,6 +725,7 @@ git push origin master
 
 3.4: Execute jenkins job and validate rolling deployment
 
+- Execution Started
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.1.png" width="750"></kbd>
 </div>
@@ -725,6 +733,8 @@ git push origin master
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.2.png" width="750"></kbd>
 </div>
+
+- 2 instances running application V1 have been provisioned
 </br>
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.3.png" width="750"></kbd>
@@ -734,6 +744,8 @@ git push origin master
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.4.png" width="750"></kbd>
 </div>
 </br>
+
+- Adding an instance with V2 application
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.5.png" width="750"></kbd>
 </div>
@@ -742,6 +754,8 @@ git push origin master
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.6.png" width="750"></kbd>
 </div>
 </br>
+
+- Removing a V1 application running instance, version updated without downtime
 <div align="center">
   <kbd><img src="https://github.com/OT-TRAINING/DevOps_OT-micro_Training/blob/main/day8step3.4.7.png" width="750"></kbd>
 </div>
