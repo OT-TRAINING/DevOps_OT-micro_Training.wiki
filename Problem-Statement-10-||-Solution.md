@@ -1,6 +1,6 @@
 # Solution || Day 10
 
-## Step 1 : Initialization Setup
+## Step 1 : Initializing Setup
 
 1.1: Install Kubectl in your VM
 
